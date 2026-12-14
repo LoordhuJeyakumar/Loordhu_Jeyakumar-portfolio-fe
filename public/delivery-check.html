@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Did every enquiry arrive? · Loordhu Jeyakumar</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f7f4;color:#132b2a;font:16px/1.58 system-ui,sans-serif}main{max-width:880px;padding:26px 24px 42px;margin:auto}header,footer,.controls,.out{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}header{border-bottom:1px solid #cedad5;padding-bottom:18px}a{color:#00655c;text-underline-offset:4px}header a{font-weight:700;text-decoration:none;color:#132b2a}small,th,.tag{font:600 12px/1.5 ui-monospace,monospace;letter-spacing:.055em;text-transform:uppercase;color:#45655f}h1{font-size:clamp(34px,5vw,54px);line-height:1.04;letter-spacing:-.052em;margin:32px 0 14px;max-width:720px}p{max-width:690px;margin:0 0 20px}section{border:1px solid #d3dfdb;background:white;border-radius:16px;overflow:hidden;margin:24px 0}table{width:100%;border-collapse:collapse;text-align:left}td,th{padding:12px 20px;border-bottom:1px solid #e5ece9}td:first-child,td:nth-child(2){font-family:ui-monospace,monospace}td:nth-child(2),th:nth-child(2){text-align:center}td:last-child{font-size:14px}th{background:#edf3f0}.out{padding:16px 20px}#label{font-weight:750}#summary{font-size:14px}.alert{color:#974314;background:#fff7ef}.ok{color:#056052;background:#edfaf5}.controls{padding:18px 20px}button{padding:12px 18px;font:inherit;font-weight:650;background:#075e55;color:white;border:none;border-radius:8px;cursor:pointer}button:hover{background:#00483e}button:focus-visible,a:focus-visible{outline:3px solid #b46d33;outline-offset:3px}#reset{background:transparent;color:#075e55;text-decoration:underline}h2{font-size:21px;letter-spacing:-.03em;margin:0 0 8px}footer{padding-top:18px;border-top:1px solid #cedad5;font-size:14px}footer b{display:block}.muted{font-size:14px;color:#48625e}@media(max-width:560px){main{padding:18px 14px}td,th{padding:11px 8px}th{font-size:10px}.controls,.out{gap:8px;padding:14px}button{font-size:14px;padding:12px}.out{display:block}header{gap:4px}td:first-child{white-space:nowrap}}
+</style></head>
+<body><main><header><a href="https://github.com/LoordhuJeyakumar">Loordhu Jeyakumar</a><small>Interactive demo · Fictional data</small></header>
+<h1>Did every enquiry reach the CRM?</h1>
+<p>A form received three enquiries. The CRM has three rows. Check the original submission IDs to find out whether each enquiry arrived exactly once.</p>
+<section aria-label="Delivery simulation">
+<div class="out" aria-live="polite" id="out"><span id="label"></span><span id="summary"></span></div>
+<table aria-label="Matching by original submission ID"><thead><tr><th>Form ID</th><th>CRM rows</th><th>Delivery check</th></tr></thead><tbody id="rows"></tbody></table>
+<div class="controls"><button type="button" id="go">Compare IDs</button><button type="button" id="reset">Reset</button></div></section>
+<div aria-live="polite"><h2 id="title"></h2><p id="note"></p></div>
+<p class="muted">This simulation assumes one CRM row per submission. A CRM that merges contacts needs a separate enquiry history. All data stays in this page. No live systems are connected.</p>
+<footer><div><b>Need help with an n8n or API workflow?</b>Describe what went wrong. Leave out credentials and customer data.</div><a href="https://contra.com/loordhu_jeyakumar">Discuss a project on Contra ↗</a></footer>
+</main><script>
+const ids=['L-104','L-105','L-107'];
+function match(records){
+ return ids.map(id=>({id,count:records.filter(v=>v===id).length}));
+}
+function replay(records,requests){
+ const next=records.slice();
+ for(const id of requests) if(!next.includes(id)) next.push(id);
+ return next;
+}
+const stages=[
+ ['Compare IDs','Would you sign off on this handover?','The row counts agree. Compare the IDs to check whether a retry or a missing delivery changed the result.'],
+ ['Simulate the repair','One duplicate hides one missing enquiry','In this example the delivery log confirms a retry wrote L-104 twice and L-107 timed out before writing. The repair keeps one confirmed copy of L-104 and retries L-107 with its original ID.'],
+ ['Send the same events again','Can a retry create another duplicate?','The simulated CRM now checks the submission ID before inserting. Send all three events again to see whether the number of rows changes.'],
+ ['Run again','Three retries. Zero new rows.','Each submission still matches once. In production, enforce uniqueness at the database or API boundary so concurrent retries cannot both create a record. Alert the owner if the next check finds a mismatch.']
+];
+const el=id=>document.getElementById(id);
+let step=0,records=[];
+function render(){
+ const matches=match(records),good=matches.filter(r=>r.count===1).length;
+ el('label').textContent=step?good+' of '+ids.length+' matched once':'Totals agree';
+ el('summary').textContent=ids.length+' form submissions · '+records.length+' CRM rows';
+ el('out').className='out '+(step?(good===ids.length?'ok':'alert'):'');
+ el('rows').replaceChildren();
+ for(const {id,count} of matches){
+  const tr=document.createElement('tr');
+  if(step&&count!==1)tr.className='alert';
+  for(const value of [id,step?count:'—',!step?'Unchecked':count===1?'Matched once':count?'Duplicate':'Missing']){
+   const td=document.createElement('td');td.textContent=value;tr.append(td);
+  }
+  el('rows').append(tr);
+ }
+ ['go','title','note'].forEach((key,i)=>el(key).textContent=stages[step][i]);
+}
+function reset(){records=['L-104','L-105','L-104'];step=0;render()}
+el('reset').onclick=reset;
+el('go').onclick=()=>{
+ if(step===3)return reset();
+ step++;
+ if(step===2)records=replay([...new Set(records)],['L-107']);
+ if(step===3)records=replay(records,ids);
+ render();
+};
+reset();
+</script></body></html>
