@@ -10,8 +10,7 @@ const Footer = () => {
           <div>
             <h4 className="text-lg font-semibold mb-4">About</h4>
             <p className="text-sm text-gray-400">
-              I am a passionate Full Stack Web Developer with a passion for
-              creating beautiful and functional websites.
+              I build full-stack applications, AI agents and reliable n8n and API integrations.
             </p>
           </div>
 
@@ -64,7 +63,7 @@ const Footer = () => {
             <h4 className="text-lg font-semibold mb-4">Follow Me</h4>
             <div className="flex space-x-4">
               <a
-                href="https://www.linkedin.com"
+                href="https://www.linkedin.com/in/loordhujeyakumar/"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-gray-400 hover:text-blue-500"
@@ -72,7 +71,7 @@ const Footer = () => {
                 <i className="fab fa-linkedin-in text-xl"></i>
               </a>
               <a
-                href="https://github.com"
+                href="https://github.com/LoordhuJeyakumar"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-gray-400 hover:text-blue-500"
@@ -80,12 +79,12 @@ const Footer = () => {
                 <i className="fab fa-github text-xl"></i>
               </a>
               <a
-                href="https://twitter.com"
+                href="https://contra.com/loordhu_jeyakumar"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-gray-400 hover:text-blue-500"
               >
-                <i className="fab fa-twitter text-xl"></i>
+                Contra
               </a>
             </div>
           </div>
@@ -95,7 +94,7 @@ const Footer = () => {
             <h4 className="text-lg font-semibold mb-4">Contact</h4>
             <p className="text-sm text-gray-400">
               Email:{" "}
-              <a href="mailto:loordhujeyakumar@gmail">loordhujeyakumar@gmail</a>
+              <a href="mailto:loordhujeyakumar@gmail.com">loordhujeyakumar@gmail.com</a>
             </p>
             <p className="text-sm text-gray-400">
               Phone: <a href="tel:+91 9600693684"> +91 9600693684</a>
