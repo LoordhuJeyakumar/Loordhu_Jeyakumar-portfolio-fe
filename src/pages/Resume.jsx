@@ -56,7 +56,7 @@ function Resume() {
                       <h1 className="name mt-0 mb-1 text-white text-uppercase text-uppercase">
                         Loordhu Jeyakumar
                       </h1>
-                      <div className="title mb-3">Full Stack Developer</div>
+                      <div className="title mb-3">Product Engineer · Full-stack &amp; AI</div>
                       <ul className="list-unstyled">
                         <li className="mb-2">
                           <a
@@ -77,7 +77,7 @@ function Resume() {
                       <ul className="resume-social list-unstyled">
                         <li className="mb-3">
                           <a
-                            href="https://www.linkedin.com/in/loordhu-jeyakumar/"
+                            href="https://www.linkedin.com/in/loordhujeyakumar/"
                             target="_blank"
                           >
                             <span className="fa-container text-center me-2">
@@ -86,7 +86,7 @@ function Resume() {
                                 aria-hidden="true"
                               ></i>
                             </span>
-                            linkedin.com/in/loordhu-jeyakumar
+                            linkedin.com/in/loordhujeyakumar
                           </a>
                         </li>
                         <li className="mb-3">
@@ -127,31 +127,10 @@ function Resume() {
                   </h2>
                   <div className="resume-section-content">
                     <p className="mb-0">
-                      <strong>
-                        I am a highly motivated and adaptable aspiring
-                        full-stack developer{" "}
-                      </strong>
-                      with a passion for crafting{" "}
-                      <strong>user-friendly web applications.</strong>{" "}
-                      Leveraging a strong foundation in the{" "}
-                      <strong>
-                        MERN Stack (MongoDB, Express.js, React.js, and Node.js){" "}
-                      </strong>{" "}
-                      through a blend of <strong>self-directed</strong> learning
-                      and intensive programs at{" "}
-                      <strong>GUVI Geek Networks</strong>, I have successfully
-                      completed <strong>5+ projects</strong>. Currently at{" "}
-                      <strong>
-                        Satya Technosoft India Private Limited, as a technical
-                        support specialist
-                      </strong>
-                      , I utilize my problem-solving skills to troubleshoot
-                      complex technical issues for clients. I’ve consistently
-                      exceeded customer satisfaction expectations by resolving
-                      hardware driver issues and network problems. My
-                      adaptability, initiative, and passion for learning new
-                      technologies drive my eagerness to transition into a
-                      software development role.
+                      I build full-stack applications, retrieval systems and AI agents,
+                      and troubleshoot n8n workflows and API integrations. I bring
+                      experience in technical support to the work of reproducing
+                      failures, testing fixes and documenting recovery steps.
                     </p>
                   </div>
                 </section>
