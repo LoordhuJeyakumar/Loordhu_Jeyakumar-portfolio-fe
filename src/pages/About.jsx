@@ -6,61 +6,26 @@ import { useTransition, animated } from "@react-spring/web";
 const ABOUT_ME = {
   about_me: {
     name: "Loordhu Jeyakumar",
-    title: [
-      "Full Stack Developer",
-      "Back-end Developer",
-      "Front-end Developer",
-      "Technical Support Specialist",
-      "Self-Learner",
-      "Tech Enthusiast",
-    ],
+    title: ["Product Engineer", "Full-stack & AI", "Workflow Automation"],
     summary:
-      "I am an aspiring full-stack developer with a strong foundation in the MERN Stack. I’ve completed multiple projects and currently work at Satya Technosoft India Private Limited, where I excel in troubleshooting technical issues. My adaptability and passion for learning drive my desire to transition into software development. 👩‍💻🚀",
+      "I build web applications, AI agents and API integrations. My technical support background shapes how I debug them. I reproduce the problem with test data, trace it across systems and leave a check the team can run after the next change.",
     skills: [
-      "JavaScript",
-      "NodeJS",
-      "React",
-      "MongoDb",
-      "ExpressJS",
-      "HTML",
-      "CSS",
-      "Bootstrap",
-      "TailwindCSS",
-      "Redux",
-      "Git",
-      "GitHub",
-      "Postman",
-      "VS Code",
-      "Figma",
-      "Canva",
-      "Jira",
-      "Microsoft Office",
-      "Programming Fundamentals",
-      "Problem-solving",
-      "Learning Agility",
-      "Teamwork",
-      "Adaptability",
-      "Self-Learning",
-      "Tech Enthusiast",
-      "Quick Learner",
-      "Technical Support Specialist",
-      "Technical Documentation",
-      "Technical Communication",
-      "Technical Support",
-      "Problem-solving",
+      "TypeScript", "React", "Node.js", "Python", "SQL", "n8n",
+      "REST APIs", "Webhooks", "Retrieval-augmented generation", "Docker", "AWS", "Git",
     ],
     latestProject: [
       {
-        title: "PettyCash Manager",
+        title: "Opsprey",
         description:
-          "IMPREST-IVE is your comprehensive solution for managing petty cash effortlessly and efficiently. Designed with simplicity and functionality in mind, our application streamlines the process of handling income and expenses, ensuring that your business’s financial transactions are tracked with precision.",
-        link: "https://imprest-ive-pettycash-manager.netlify.app/",
+          "A scheduled n8n workflow can stop running without producing an error. Opsprey checks for missing runs as well as failed executions and tracks when the workflow recovers.",
+        link: "https://contra.com/p/Nc7BMoFq-opsprey-monitoring-for-n8n-automations",
       },
     ],
     contact: {
       email: "loordhujeyakumar@gmail.com",
       mobile: "9600693684",
-      linkedin: "https://www.linkedin.com/in/loordhu-jeyakumar/",
+      linkedin: "https://www.linkedin.com/in/loordhujeyakumar/",
+      github: "https://github.com/LoordhuJeyakumar",
     },
   },
 };
@@ -93,7 +58,7 @@ function About() {
     if (typingIndex < ABOUT_ME.about_me.summary.length) {
       const timer = setTimeout(() => {
         setTypingIndex(typingIndex + 1);
-      }, 50); // Adjust typing speed
+      }, 16); // Adjust typing speed
       return () => clearTimeout(timer);
     } else {
       setIsTypingDone(true);
@@ -105,13 +70,13 @@ function About() {
       <div className="flex flex-col items-center justify-center text-center">
         {/* Welcome Section with Animation */}
         <motion.div
-          className="h-screen flex flex-col items-center justify-center"
+          className="min-h-screen py-12 flex flex-col items-center justify-center"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 1 }}
         >
           <h2 className="text-xl font-medium text-light-secondaryText dark:text-dark-secondaryText">
-            Welcome to My Portfolio
+            Full-stack engineering · AI · Automation
           </h2>
           <span className="text-2xl font-bold dark:text-dark-primaryText text-light-primaryText">
             Hi, I&apos;m
@@ -141,11 +106,17 @@ function About() {
             transition={{ duration: 0.5 }}
             className="text-lg max-w-lg dark:text-dark-secondaryText text-light-secondaryText"
           >
-            I am passionate about technology, software development, and solving
-            problems. Here&apos;s a little bit about me.
+            I build AI applications and fix n8n and API workflows. See how
+            three enquiries can turn into three CRM rows while one lead goes missing.
           </motion.p>
           {/* CTA Button and Social Links */}
           <div className="flex flex-col items-center">
+            <a href="/delivery-check.html" className="btn btn-primary mb-2">
+              Try the CRM demo
+            </a>
+            <a href="https://contra.com/loordhu_jeyakumar" className="underline mb-2">
+              Discuss a project on Contra
+            </a>
             <motion.a
               href="https://drive.google.com/file/d/1aC36SxwfEDlDURusvuu14SI9otdYWhnO/view?usp=sharing"
               target="_blank"
@@ -195,7 +166,7 @@ function About() {
 
           {/* Scroll Down Indicator */}
           <motion.div
-            className="scroll-down mt-24"
+            className="scroll-down mt-6"
             animate={{ y: [0, 10, 0] }}
             transition={{ repeat: Infinity, duration: 1 }}
           >
@@ -286,7 +257,7 @@ function About() {
               whileHover={{ scale: 1.05 }}
               transition={{ duration: 0.3 }}
             >
-              <h3 className="text-xl font-medium  mb-4">Latest Project</h3>
+              <h3 className="text-xl font-medium  mb-4">Selected project</h3>
               <p className="text-sm ">
                 {ABOUT_ME.about_me.latestProject[0].title}
               </p>
