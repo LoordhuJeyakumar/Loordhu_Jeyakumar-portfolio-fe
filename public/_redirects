@@ -1,6 +1,6 @@
-/about        /          301
-/skills       /          301
-/projects     /#work     301
-/experience   /#story    301
-/resume       /#hire     301
-/contact      /#hire     301
+/about        /#story     301
+/skills       /#history   301
+/projects     /#work      301
+/experience   /#history   301
+/resume       /#history   301
+/contact      /#hire      301
