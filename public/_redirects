@@ -1,1 +1,6 @@
-/*    /index.html   200 
+/about        /          301
+/skills       /          301
+/projects     /#work     301
+/experience   /#story    301
+/resume       /#hire     301
+/contact      /#hire     301

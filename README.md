@@ -1,8 +1,11 @@
-# React + Vite
+# Loordhu Jeyakumar: portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+One static page. Every claim on it can be pressed, and its proof comes out.
+All text, including each proof, is in `index.html` itself, so it reads the same with scripts switched off.
 
-Currently, two official plugins are available:
+- `index.html`: the page (styles and script inside).
+- `public/delivery-check.html`: a small demo on invented data.
+- `public/robots.txt`, `public/sitemap.xml`, `public/og.png`: for search engines and link previews.
+- `public/_redirects`: sends the old page addresses to the new sections.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+Run it locally with `npm install` and `npm run dev`. Build with `npm run build`.
