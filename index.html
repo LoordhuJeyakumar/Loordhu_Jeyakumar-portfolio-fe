@@ -14,7 +14,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#F3F0E8">
 <link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest">
-<script>document.documentElement.classList.add('js')</script>
+<script>document.documentElement.classList.add('js');try{if(localStorage.getItem('night')==='1')document.documentElement.setAttribute('data-night','')}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
 <script type="application/ld+json">
@@ -136,7 +136,7 @@ footer .mono a{text-decoration:underline;text-underline-offset:4px}
 .alt{margin:26px 0 0}
 .alt a{border-bottom:1px solid currentColor}
 @media (max-width:800px){.of{grid-template-columns:1fr}.of>div+div{border-left:0;padding-left:0}}
-header .brand{display:inline-flex;align-items:center;gap:11px}header .brand .mk{flex:none;display:block}@media (max-width:520px){header .brand.solo .nm{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}.row .more{display:inline-block;margin-top:14px;font-size:12px;border-bottom:1.5px solid var(--pen);padding-bottom:2px}.row .more:hover{color:var(--pen)}</style>
+header .brand{display:inline-flex;align-items:center;gap:11px}header .brand .mk{flex:none;display:block}@media (max-width:520px){header .brand.solo .nm{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}.row .more{display:inline-block;margin-top:14px;font-size:12px;border-bottom:1.5px solid var(--pen);padding-bottom:2px}.row .more:hover{color:var(--pen)}:root{--pent:#C4260E}html[data-night]{--pent:#5CF2B0}.k,.of .k,.count b{color:var(--pent)}.claim:hover,.mail:hover,header nav a:hover,.row .more:hover{color:var(--pent)}.slip:focus-visible{outline:2px solid var(--pen);outline-offset:4px}html[data-night] .mq i{color:#0B8A5C}.dock{display:none}@media (max-width:800px){html{scroll-padding-top:34px}.mail,.row .more,footer a,.me a{position:relative}.mail::after,.row .more::after,footer a::after,.me a::after{content:'';position:absolute;left:0;right:0;top:-6px;bottom:-6px}.dock{display:grid;grid-template-columns:1.4fr 1fr 1fr;position:fixed;left:0;right:0;bottom:0;z-index:45;background:var(--ink);color:var(--paper)}.dock a{padding:15px 6px;text-align:center}.dock a:first-child{background:var(--pen);color:#111;font-weight:700}footer{padding-bottom:86px}.slip{bottom:58px}}</style>
 </head>
 <body>
 <a class="skip" href="#work">Skip to the work</a>
@@ -221,9 +221,10 @@ header .brand{display:inline-flex;align-items:center;gap:11px}header .brand .mk{
 </section>
 </main>
 <footer><div class="big" style="display:block;margin:0">Let's talk.</div><div class="mono"><a href="mailto:loordhujeyakumar@gmail.com">Email</a><a href="https://www.linkedin.com/in/loordhujeyakumar/" rel="noopener">LinkedIn</a><a href="https://github.com/LoordhuJeyakumar" rel="noopener">GitHub</a><a href="https://contra.com/loordhu_jeyakumar" rel="noopener">Contra</a><span>India · works remote</span></div></footer>
+<div class="dock mono"><a href="https://contra.com/loordhu_jeyakumar" rel="noopener">Start a project</a><a href="mailto:loordhujeyakumar@gmail.com?subject=Project%20enquiry">Email</a><a href="https://www.linkedin.com/in/loordhujeyakumar/" rel="noopener">LinkedIn</a></div>
 
 <div class="scan" id="scan" aria-hidden="true"><span class="mono">Checking…</span></div>
-<div class="slip" id="slip" role="dialog" aria-label="Proof" aria-live="polite"><button class="x" id="sx" type="button" aria-label="Close">✕</button><div id="sb" class="pf"></div></div>
+<div class="slip" id="slip" role="dialog" aria-label="Proof" aria-live="polite" tabindex="-1" inert><button class="x" id="sx" type="button" aria-label="Close">✕</button><div id="sb" class="pf"></div></div>
 <script>
 const $=i=>document.getElementById(i),reduced=matchMedia('(prefers-reduced-motion:reduce)').matches,done=new Set(),els0=[...document.querySelectorAll('.claim')],order=els0.map(e=>e.dataset.k),C={};els0.forEach(e=>C[e.dataset.k]={r:e.dataset.r,word:e.dataset.word=='1'});$('t').textContent=order.length;$('n').textContent=0;$('r1').textContent=0;$('r2').textContent=0;$('r3').textContent=order.length;
 const UL='<svg class="ul" viewBox="0 0 120 8" preserveAspectRatio="none"><path class="draw" pathLength="1" d="M1 5 C20 1, 38 7, 60 4 S100 2, 119 5"/></svg>',TK='<svg class="tk" viewBox="0 0 28 28"><path class="draw" pathLength="1" d="M3 15 C6 17, 9 21, 11 25 C14 15, 19 8, 26 2"/></svg>';
@@ -236,11 +237,11 @@ $('date').textContent=new Date().toLocaleDateString('en-GB',{day:'2-digit',month
 function tally(){let a=0,w=0;done.forEach(k=>C[k].word?w++:a++);$('n').textContent=done.size;$('r1').textContent=a;$('r2').textContent=w;$('r3').textContent=order.length-done.size;if(done.size==order.length)$('paper').classList.add('done')}
 function check(k){if(done.has(k))return;done.add(k);document.querySelectorAll('.claim[data-k="'+k+'"]').forEach(e=>e.classList.add('ok'));
  const d=document.createElement('div');d.className='ln'+(C[k].word?' w':'');d.innerHTML='<span></span><b></b>';d.firstChild.textContent=C[k].r;d.lastChild.textContent=C[k].word?'MY WORD':'✓ CODE';$('lines').appendChild(d);tally()}
-const slip=$('slip');
-function openSlip(k,el){$('sb').innerHTML=$('p-'+k).innerHTML;document.querySelectorAll('.claim[aria-expanded=true]').forEach(e=>e.setAttribute('aria-expanded','false'));el.setAttribute('aria-expanded','true');
- const r=el.getBoundingClientRect();slip.style.left=Math.max(12,Math.min(r.left,innerWidth-350))+'px';slip.style.top=(r.bottom+scrollY+16)+'px';slip.classList.add('on');if(getComputedStyle(slip).position!='fixed'){const b=slip.getBoundingClientRect();if(b.bottom>innerHeight-12)scrollBy({top:b.bottom-innerHeight+28,behavior:reduced?'auto':'smooth'})}}
-function closeSlip(){slip.classList.remove('on');document.querySelectorAll('.claim[aria-expanded=true]').forEach(e=>e.setAttribute('aria-expanded','false'))}
-document.addEventListener('click',e=>{const c=e.target.closest('.claim');if(c){stop();check(c.dataset.k);closeSlip();setTimeout(()=>openSlip(c.dataset.k,c),reduced?0:380);return}if(!e.target.closest('.slip')||e.target.closest('#sx'))closeSlip()});
+const slip=$('slip');let opener=null;
+function openSlip(k,el,kb){slip.inert=false;opener=el;$('sb').innerHTML=$('p-'+k).innerHTML;document.querySelectorAll('.claim[aria-expanded=true]').forEach(e=>e.setAttribute('aria-expanded','false'));el.setAttribute('aria-expanded','true');
+ const r=el.getBoundingClientRect();slip.style.left=Math.max(12,Math.min(r.left,innerWidth-350))+'px';slip.style.top=(r.bottom+scrollY+16)+'px';slip.classList.add('on');if(getComputedStyle(slip).position!='fixed'){const b=slip.getBoundingClientRect();if(b.bottom>innerHeight-12)scrollBy({top:b.bottom-innerHeight+28,behavior:reduced?'auto':'smooth'})}if(kb)slip.focus({preventScroll:true})}
+function closeSlip(){if(opener&&slip.contains(document.activeElement))opener.focus({preventScroll:true});slip.inert=true;slip.classList.remove('on');document.querySelectorAll('.claim[aria-expanded=true]').forEach(e=>e.setAttribute('aria-expanded','false'))}
+document.addEventListener('click',e=>{const c=e.target.closest('.claim');if(c){const kb=e.detail===0;stop();check(c.dataset.k);closeSlip();setTimeout(()=>openSlip(c.dataset.k,c,kb),reduced?0:380);return}if(!e.target.closest('.slip')||e.target.closest('#sx'))closeSlip()});
 addEventListener('keydown',e=>{if(e.key=='Escape')closeSlip()});
 let scanning=false;const scan=$('scan');
 function stop(){scanning=false;scan.classList.remove('on')}
@@ -249,7 +250,7 @@ function scanAll(){closeSlip();if(reduced){finish();return}scanning=true;scan.cl
  (function step(){if(!scanning)return;y=Math.min(end,y+Math.max(7,innerHeight/95));scrollTo({top:y,behavior:'instant'});els.forEach(e=>{if(!e.classList.contains('ok')&&e.getBoundingClientRect().top<innerHeight*.5)check(e.dataset.k)});if(y>=end)finish();else requestAnimationFrame(step)})()}
 ['go','go2','badge'].forEach(i=>$(i).addEventListener('click',e=>{e.stopPropagation();scanAll()}));
 ['wheel','touchstart'].forEach(ev=>addEventListener(ev,()=>{if(scanning)stop()},{passive:true}));
-$('night').onclick=()=>{const h=document.documentElement;h.toggleAttribute('data-night');$('night').textContent=h.hasAttribute('data-night')?'☀':'☾'};
+$('night').onclick=()=>{const on=document.documentElement.toggleAttribute('data-night');$('night').textContent=on?'☀':'☾';try{localStorage.setItem('night',on?'1':'0')}catch(e){}};if(document.documentElement.hasAttribute('data-night'))$('night').textContent='☀';
 const rd=$('round');rd.addEventListener('pointermove',e=>{const r=rd.getBoundingClientRect();rd.style.transform='translate('+((e.clientX-r.left-r.width/2)*.25)+'px,'+((e.clientY-r.top-r.height/2)*.25)+'px)'});rd.addEventListener('pointerleave',()=>rd.style.transform='');
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});document.querySelectorAll('.rv').forEach(e=>io.observe(e));
 </script>

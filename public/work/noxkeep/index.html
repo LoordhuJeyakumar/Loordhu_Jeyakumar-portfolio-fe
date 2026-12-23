@@ -11,6 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"Noxkeep","description":"Noxkeep is a night watch for apps whose builders have moved on. Every night it tests its own app like a stranger would, an AI drafts the fix, a person approves it, and only a passing re-test turns the check green.","codeRepository":"https://gitlab.com/gitlab-ai-hackathon/transcend-october-2026/43462035/showcase","programmingLanguage":["Python","TypeScript"],"license":"https://opensource.org/licenses/MIT","dateCreated":"2026-10-18","dateModified":"2026-10-27","author":{"@type":"Person","name":"Loordhu Jeyakumar","url":"https://loordhujeyakumar.netlify.app/"},"subjectOf":{"@type":"VideoObject","name":"Noxkeep demo","url":"https://youtu.be/Q2Y4dZPhcr8"}}</script>
+<script>try{if(localStorage.getItem('night')==='1')document.documentElement.setAttribute('data-night','')}catch(e){}</script>
 <style>
 :root{--paper:#F3F0E8;--ink:#111111;--pen:#FF3B1F;--mute:#5b5a55;--rule:rgba(17,17,17,.9);--soft:rgba(17,17,17,.14);--m:clamp(18px,3.9vw,56px);
  --pencur:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='30'%3E%3Cpath d='M3 27l3-9L21 3l6 6L12 24z' fill='%23FF3B1F' stroke='%23111' stroke-width='1.6' stroke-linejoin='round'/%3E%3Cpath d='M3 27l3-9 6 6z' fill='%23111'/%3E%3C/svg%3E") 3 27,pointer}
@@ -215,7 +216,7 @@ html[data-night] .fix{background:#050814;border:1px solid var(--soft)}
  .rules>div:nth-child(even){border-left:0;padding-left:0}.rules>div{padding-right:0}
  .nums{grid-template-columns:1fr 1fr}.nums>div:nth-child(odd){border-left:0;padding-left:0}.nums>div:last-child{grid-column:1/-1}
  .tl li{grid-template-columns:1fr}.cs-nav a.hm{display:none}}
-header .brand{display:inline-flex;align-items:center;gap:11px}header .brand .mk{flex:none;display:block}@media (max-width:520px){header .brand.solo .nm{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}</style>
+header .brand{display:inline-flex;align-items:center;gap:11px}header .brand .mk{flex:none;display:block}@media (max-width:520px){header .brand.solo .nm{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}:root{--pent:#C4260E}html[data-night]{--pent:#5CF2B0}.k,.sv .no,.steps .no{color:var(--pent)}.swipe{display:none;margin:14px 0 -8px;font-size:11.5px;color:var(--mute)}@media (max-width:960px){.swipe{display:block}}@media (max-width:800px){html{scroll-padding-top:34px}.pl,.cs-btns .lk,.cs-nav a,footer a,.job a,.shot figcaption a{position:relative}.pl::after,.cs-btns .lk::after,.cs-nav a::after,footer a::after,.job a::after,.shot figcaption a::after{content:'';position:absolute;left:0;right:0;top:-6px;bottom:-6px}}</style>
 </head>
 <body>
 
@@ -340,6 +341,7 @@ ALTER TABLE IF EXISTS public.staff_notes
 
 <section id="deeper">
   <div class="sec mono"><h2 style="all:unset">(08) For engineers</h2><span>The whole system on one sheet</span></div>
+  <p class="mono swipe">Swipe sideways to see the whole sheet →</p>
   <div class="arch" style="margin-top:clamp(22px,3vw,40px)"><img src="img/architecture.svg" width="1600" height="900" loading="lazy" alt="Noxkeep architecture. In GitLab: a pipeline schedule runs the drills, results go to a care-record issue, a failed access drill starts the Duo care flow, which drafts a merge request; a maintainer approves the exact commit, release gates run, and a re-drill follows. In Google Cloud: keyless login, Secret Manager and the certificate on Cloud Run. The app being kept: a bakery demo on Supabase."></div>
   <div class="srcs mono"><a class="pl" href="https://gitlab.com/gitlab-ai-hackathon/transcend-october-2026/43462035/showcase/-/blob/af530506672232710644e49687e1de23616f51eb/README.md" rel="noopener">README ↗</a><a class="pl" href="https://gitlab.com/gitlab-ai-hackathon/transcend-october-2026/43462035/showcase/-/blob/af530506672232710644e49687e1de23616f51eb/flows/care.yml" rel="noopener">The AI flow ↗</a><a class="pl" href="https://gitlab.com/gitlab-ai-hackathon/transcend-october-2026/43462035/showcase/-/blob/af530506672232710644e49687e1de23616f51eb/noxkeep/detector.py" rel="noopener">The change detector ↗</a><a class="pl" href="https://gitlab.com/gitlab-ai-hackathon/transcend-october-2026/43462035/showcase/-/blob/af530506672232710644e49687e1de23616f51eb/noxkeep/fix_scope.py" rel="noopener">The guard ↗</a><a class="pl" href="https://gitlab.com/gitlab-ai-hackathon/transcend-october-2026/43462035/showcase/-/blob/af530506672232710644e49687e1de23616f51eb/noxkeep/access_drill.py" rel="noopener">The stranger drill ↗</a><a class="pl" href="https://devpost.com/software/noxkeep" rel="noopener">Hackathon page ↗</a></div>
 </section>
@@ -355,7 +357,7 @@ ALTER TABLE IF EXISTS public.staff_notes
 </main>
 <footer><div class="big" style="display:block;margin:0">Let's talk.</div><div class="mono"><a href="mailto:loordhujeyakumar@gmail.com">Email</a><a href="https://www.linkedin.com/in/loordhujeyakumar/" rel="noopener">LinkedIn</a><a href="https://github.com/LoordhuJeyakumar" rel="noopener">GitHub</a><a href="https://contra.com/loordhu_jeyakumar" rel="noopener">Contra</a><span>India · works remote</span></div></footer>
 <div class="dock mono"><a href="https://contra.com/loordhu_jeyakumar" rel="noopener">Start a project</a><a href="mailto:loordhujeyakumar@gmail.com?subject=Project%20enquiry">Email</a><a href="https://www.linkedin.com/in/loordhujeyakumar/" rel="noopener">LinkedIn</a></div>
-<script>document.getElementById('night').onclick=function(){var h=document.documentElement;h.toggleAttribute('data-night');this.textContent=h.hasAttribute('data-night')?'☀':'☾'};</script>
+<script>(function(){var h=document.documentElement,b=document.getElementById('night');function s(){b.textContent=h.hasAttribute('data-night')?'☀':'☾'}s();b.onclick=function(){h.toggleAttribute('data-night');s();try{localStorage.setItem('night',h.hasAttribute('data-night')?'1':'0')}catch(e){}}})();</script>
 
 </body>
 </html>
