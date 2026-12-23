@@ -1,0 +1,163 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" font-family="system-ui,-apple-system,'Segoe UI',sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#c9a227"/>
+    </marker>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#ff8a80"/>
+    </marker>
+    <style>
+      .lane{fill:#141a29;stroke:#2a3247;stroke-width:2}
+      .lt{fill:#d9cfa8;font-size:15px;font-weight:700;letter-spacing:.14em}
+      .box{fill:#1c2541;stroke:#3a4a7a;stroke-width:1.5}
+      .ai{fill:#2a2140;stroke:#9b7fd6;stroke-width:1.5}
+      .hu{fill:#3a2f12;stroke:#c9a227;stroke-width:1.5}
+      .ok{fill:#163a25;stroke:#5cc685;stroke-width:1.5}
+      .t{fill:#f4f1e8;font-size:17px;font-weight:600}
+      .s{fill:#a9b0bf;font-size:13px}
+      .m{font-family:ui-monospace,Menlo,Consolas,monospace}
+      .n{fill:#0d1321;font-size:15px;font-weight:800}
+      .f{fill:none;stroke:#c9a227;stroke-width:2.2}
+      .fr{fill:none;stroke:#ff8a80;stroke-width:2.2;stroke-dasharray:7 5}
+      .cap{fill:#c9cede;font-size:13px}
+    </style>
+  </defs>
+  <rect width="1600" height="900" fill="#0b0f1a"/>
+
+  <!-- title -->
+  <g transform="translate(48 38)">
+    <svg x="0" y="0" width="40" height="40" viewBox="0 0 64 64"><g fill="none" transform="rotate(-75 32 32)"><circle cx="32" cy="32" r="22" stroke="#8a909c" stroke-width="8" stroke-dasharray="0 17.28 11.28 6 11.28 6 11.28 6 11.28 6 11.28 6 11.28 6 11.28 6"/><circle cx="32" cy="32" r="22" stroke="#2f8f4e" stroke-width="12" stroke-dasharray="11.28 127"/></g><circle cx="32" cy="32" r="7" fill="#2f8f4e"/></svg>
+    <text x="54" y="28" fill="#f4f1e8" font-size="26" font-weight="700">Noxkeep architecture</text>
+    <text x="400" y="28" fill="#a9b0bf" font-size="16">Code measures. The AI decides and explains. A human approves risky fixes. Only a passing drill turns a check green.</text>
+  </g>
+
+  <!-- GitLab lane -->
+  <rect class="lane" x="40" y="96" width="1520" height="470" rx="16"/>
+  <text class="lt" x="64" y="126">GITLAB  ·  CI/CD, ISSUES, MERGE REQUESTS, DUO AGENT PLATFORM</text>
+
+  <!-- 1 schedule + drills -->
+  <rect class="box" x="64" y="148" width="250" height="150" rx="12"/>
+  <text class="t" x="84" y="180">Pipeline schedule</text>
+  <text class="s" x="84" y="204">nightly, plus a weekly restore</text>
+  <text class="s m" x="84" y="236">drill-anonymous-access</text>
+  <text class="s m" x="84" y="256">drill-restore · drill-clock</text>
+  <text class="s m" x="84" y="276">drill-armour · …</text>
+
+  <rect class="box" x="360" y="148" width="250" height="150" rx="12"/>
+  <text class="t" x="380" y="180">Drill results</text>
+  <text class="s" x="380" y="204">numbers measured by code,</text>
+  <text class="s" x="380" y="224">redacted before anything is</text>
+  <text class="s" x="380" y="244">written in public</text>
+  <text class="s m" x="380" y="276">latest-state.json</text>
+
+  <rect class="box" x="656" y="148" width="250" height="150" rx="12"/>
+  <text class="t" x="676" y="180">Care-record issue</text>
+  <text class="s" x="676" y="204">one signed, redacted note</text>
+  <text class="s" x="676" y="224">per drill run</text>
+  <text class="s m" x="676" y="276">note-* jobs</text>
+
+  <!-- triage + flow -->
+  <rect class="ai" x="360" y="360" width="250" height="170" rx="12"/>
+  <text class="t" x="380" y="392">Duo care flow</text>
+  <text class="s m" x="380" y="414">flows/care.yml</text>
+  <text class="s" x="380" y="442">reader: fix_now, escalate</text>
+  <text class="s" x="380" y="462">or wait</text>
+  <text class="s" x="380" y="490">writer: no merge, approve or</text>
+  <text class="s" x="380" y="510">start-flow tool</text>
+
+  <rect class="box" x="64" y="360" width="250" height="170" rx="12"/>
+  <text class="t" x="84" y="392">triage job</text>
+  <text class="s" x="84" y="416">starts a session only when the</text>
+  <text class="s" x="84" y="436">access drill changes to fail</text>
+  <text class="s" x="84" y="470">at most 3 sessions a day,</text>
+  <text class="s" x="84" y="490">1 per drill a day</text>
+
+  <rect class="box" x="656" y="360" width="250" height="170" rx="12"/>
+  <text class="t" x="676" y="392">Draft merge request</text>
+  <text class="s" x="676" y="416">the flow's fix, e.g. a</text>
+  <text class="s" x="676" y="436">new migration</text>
+  <text class="s m" x="676" y="470">fix-scope · bot-on-main</text>
+  <text class="s" x="676" y="490">risky paths stay blocked</text>
+
+  <rect class="hu" x="952" y="360" width="270" height="170" rx="12"/>
+  <text class="t" x="972" y="392">Maintainer</text>
+  <text class="s m" x="972" y="420">noxkeep approve &lt;sha&gt;</text>
+  <text class="s" x="972" y="448">on the exact head commit,</text>
+  <text class="s" x="972" y="468">then merge and press the</text>
+  <text class="s" x="972" y="488">manual release jobs</text>
+
+  <rect class="box" x="1268" y="360" width="268" height="170" rx="12"/>
+  <text class="t" x="1288" y="392">Release gates</text>
+  <text class="s m" x="1288" y="420">release-migrate</text>
+  <text class="s m" x="1288" y="442">release-confirm-settings</text>
+  <text class="s m" x="1288" y="464">deploy-demo</text>
+  <text class="s" x="1288" y="490">migrate, settings: manual</text>
+  <text class="s" x="1288" y="510">demo: manual after a migration</text>
+
+  <rect class="ok" x="1268" y="148" width="268" height="150" rx="12"/>
+  <text class="t" x="1288" y="180">Re-drill</text>
+  <text class="s m" x="1288" y="204">redrill-anonymous-access</text>
+  <text class="s" x="1288" y="236">only a pass turns the</text>
+  <text class="s" x="1288" y="256">check green; the AI</text>
+  <text class="s" x="1288" y="276">cannot</text>
+
+  <rect class="box" x="952" y="148" width="270" height="150" rx="12"/>
+  <text class="t" x="972" y="180">deploy-certificate</text>
+  <text class="s" x="972" y="204">builds the certificate image</text>
+  <text class="s" x="972" y="224">from latest-state.json and</text>
+  <text class="s" x="972" y="244">the care plan</text>
+  <text class="s m" x="972" y="276">noxkeep.yml</text>
+
+  <!-- flows in GitLab -->
+  <path class="f" d="M314 223H356" marker-end="url(#a)"/>
+  <path class="f" d="M610 223H652" marker-end="url(#a)"/>
+  <path class="f" d="M485 148V138H1087V144" marker-end="url(#a)"/>
+  <text class="cap" x="700" y="134">latest-state.json</text>
+  <path class="fr" d="M189 298V356" marker-end="url(#r)"/>
+  <text class="cap" x="198" y="334">fail</text>
+  <path class="f" d="M314 445H356" marker-end="url(#a)"/>
+  <path class="f" d="M610 445H652" marker-end="url(#a)"/>
+  <path class="f" d="M906 445H948" marker-end="url(#a)"/>
+  <path class="f" d="M1222 445H1264" marker-end="url(#a)"/>
+  <path class="f" d="M1402 360V302" marker-end="url(#a)"/>
+
+  <!-- Google Cloud lane -->
+  <rect class="lane" x="40" y="596" width="1000" height="264" rx="16"/>
+  <text class="lt" x="64" y="626">GOOGLE CLOUD</text>
+  <rect class="box" x="64" y="648" width="300" height="180" rx="12"/>
+  <text class="t" x="84" y="680">Keyless login</text>
+  <text class="s" x="84" y="704">GitLab OIDC → Workload</text>
+  <text class="s" x="84" y="724">Identity Federation</text>
+  <text class="s" x="84" y="756">no stored service-account keys</text>
+  <rect class="box" x="388" y="648" width="300" height="180" rx="12"/>
+  <text class="t" x="408" y="680">Secret Manager, bucket</text>
+  <text class="s" x="408" y="704">database URLs, the flow token,</text>
+  <text class="s" x="408" y="724">the note-signing key</text>
+  <text class="s" x="408" y="756">nightly pg_dump backups in a</text>
+  <text class="s" x="408" y="776">private bucket</text>
+  <rect class="ok" x="712" y="648" width="304" height="180" rx="12"/>
+  <text class="t" x="732" y="680">Cloud Run: certificate</text>
+  <text class="s m" x="732" y="706">/  /results  /badge.svg</text>
+  <text class="s m" x="732" y="728">/certificate.json /results.json</text>
+  <text class="s" x="732" y="760">green, red, amber or grey;</text>
+  <text class="s" x="732" y="780">grey after 36 h of silence</text>
+  <text class="s" x="732" y="800">(8 days for weekly drills)</text>
+
+  <!-- Supabase / demo lane -->
+  <rect class="lane" x="1070" y="596" width="490" height="264" rx="16"/>
+  <text class="lt" x="1094" y="626">THE APP BEING KEPT</text>
+  <rect class="box" x="1094" y="648" width="210" height="180" rx="12"/>
+  <text class="t" x="1114" y="680">Bakery demo</text>
+  <text class="s" x="1114" y="704">React app on</text>
+  <text class="s" x="1114" y="724">Cloud Run</text>
+  <rect class="box" x="1326" y="648" width="210" height="180" rx="12"/>
+  <text class="t" x="1346" y="680">Supabase</text>
+  <text class="s" x="1346" y="704">Postgres with row</text>
+  <text class="s" x="1346" y="724">level security</text>
+  <text class="s" x="1346" y="756">drills probe only</text>
+  <text class="s" x="1346" y="776">what we own</text>
+
+  <!-- cross-lane -->
+  <path class="f" d="M1000 298V330H929V570Q929 600 900 620L880 642" marker-end="url(#a)"/>
+  <path class="f" d="M1402 530V644" marker-end="url(#a)"/>
+</svg>
