@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Noxkeep · the night watch for apps whose builders moved on · Loordhu Jeyakumar</title>
+<meta name="description" content="Noxkeep is a night watch for apps whose builders have moved on. Every night it tests its own app like a stranger would, an AI drafts the fix, a person approves it, and only a passing re-test turns the check green.">
+<link rel="canonical" href="https://loordhujeyakumar.netlify.app/work/noxkeep/"><meta property="og:type" content="article"><meta property="og:title" content="Noxkeep · the night watch for apps whose builders moved on"><meta property="og:description" content="Noxkeep is a night watch for apps whose builders have moved on. Every night it tests its own app like a stranger would, an AI drafts the fix, a person approves it, and only a passing re-test turns the check green."><meta property="og:url" content="https://loordhujeyakumar.netlify.app/work/noxkeep/"><meta property="og:image" content="https://loordhujeyakumar.netlify.app/og.png"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#F3F0E8">
+<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"Noxkeep","description":"Noxkeep is a night watch for apps whose builders have moved on. Every night it tests its own app like a stranger would, an AI drafts the fix, a person approves it, and only a passing re-test turns the check green.","codeRepository":"https://gitlab.com/gitlab-ai-hackathon/transcend-october-2026/43462035/showcase","programmingLanguage":["Python","TypeScript"],"license":"https://opensource.org/licenses/MIT","dateCreated":"2026-10-18","dateModified":"2026-10-27","author":{"@type":"Person","name":"Loordhu Jeyakumar","url":"https://loordhujeyakumar.netlify.app/"},"subjectOf":{"@type":"VideoObject","name":"Noxkeep demo","url":"https://youtu.be/Q2Y4dZPhcr8"}}</script>
+<style>
+:root{--paper:#F3F0E8;--ink:#111111;--pen:#FF3B1F;--mute:#5b5a55;--rule:rgba(17,17,17,.9);--soft:rgba(17,17,17,.14);--m:clamp(18px,3.9vw,56px);
+ --pencur:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='30'%3E%3Cpath d='M3 27l3-9L21 3l6 6L12 24z' fill='%23FF3B1F' stroke='%23111' stroke-width='1.6' stroke-linejoin='round'/%3E%3Cpath d='M3 27l3-9 6 6z' fill='%23111'/%3E%3C/svg%3E") 3 27,pointer}
+html[data-night]{--paper:#0B1020;--ink:#EAF0FF;--pen:#5CF2B0;--mute:#93A0C4;--rule:rgba(234,240,255,.85);--soft:rgba(234,240,255,.16)}
+*{box-sizing:border-box}html{overflow-x:clip}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.55 Inter,system-ui,sans-serif;transition:background .5s,color .5s}
+a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+.mono{font:500 12px/1.4 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase}
+.big{font-family:"Barlow Condensed",Impact,sans-serif;font-weight:800;text-transform:uppercase;line-height:.86;letter-spacing:-.01em}
+.hand{font-family:Caveat,cursive;font-weight:700;color:var(--pen)}
+header{position:sticky;top:0;z-index:40;display:flex;justify-content:space-between;align-items:center;gap:14px;padding:12px var(--m);background:var(--paper);border-bottom:1px solid var(--rule);transition:background .5s}
+header nav{display:flex;gap:clamp(12px,2vw,28px);align-items:center}
+header nav a:hover{color:var(--pen)}
+.count{border:1px solid var(--rule);padding:7px 10px;display:inline-flex;gap:8px;align-items:center}.count b{color:var(--pen);font-weight:700}
+.go{background:var(--ink);color:var(--paper);padding:8px 14px;transition:background .25s,transform .2s}.go:hover{background:var(--pen);color:#111;transform:translateY(-1px)}
+.night{border:1px solid var(--rule);width:34px;height:34px;border-radius:50%;display:grid;place-items:center}
+/* hero */
+.hero{padding:clamp(26px,5vw,64px) var(--m) 0;position:relative}
+.lab{display:flex;gap:12px;align-items:center}.dot{width:12px;height:12px;border-radius:50%;background:var(--pen);animation:pulse 1.8s infinite}@keyframes pulse{50%{opacity:.3;transform:scale(.8)}}
+h1{margin:clamp(18px,3vw,36px) 0 0;font-size:clamp(56px,12.4vw,212px)}
+h1 .l{display:block;overflow:hidden;padding-bottom:.05em}h1 .l>span{display:inline-block;transform:translateY(105%);animation:up .9s cubic-bezier(.2,.9,.1,1) forwards}
+h1 .l:nth-child(2)>span{animation-delay:.1s}h1 .l:nth-child(3)>span{animation-delay:.2s}h1 .l:nth-child(4)>span{animation-delay:.3s}@keyframes up{to{transform:none}}
+.ck{position:relative;color:var(--pen);display:inline-block}
+.ck svg{position:absolute;left:-7%;top:-6%;width:114%;height:118%;overflow:visible;pointer-events:none}
+.draw{fill:none;stroke:var(--pen);stroke-width:5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1}
+.ck .draw{stroke:var(--ink);stroke-width:4;animation:draw 1s 1.2s cubic-bezier(.6,.1,.2,1) forwards}@keyframes draw{to{stroke-dashoffset:0}}
+.badge{position:absolute;right:var(--m);top:30vw;width:clamp(104px,14vw,210px);aspect-ratio:1;border-radius:50%;background:var(--pen);color:#111;display:grid;place-items:center;transition:transform .3s;z-index:3}
+.badge:hover{transform:scale(1.08) rotate(-6deg)}.badge svg.r{position:absolute;inset:0;animation:spin 16s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+.badge text{font:700 11.5px "JetBrains Mono",monospace;letter-spacing:.2em;fill:#111}.badge .tk{width:38%;height:38%}.badge .tk path{fill:none;stroke:#111;stroke-width:9;stroke-linecap:round;stroke-linejoin:round}
+.under{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,5vw,90px);border-top:1px solid var(--rule);margin-top:clamp(20px,3vw,44px);padding:22px 0 clamp(30px,5vw,70px)}
+.under p{margin:0;font-size:clamp(19px,2vw,28px);line-height:1.3;font-weight:500}.under .note{font-size:clamp(22px,2.2vw,30px);display:block;margin-top:10px;transform:rotate(-2deg);transform-origin:left}
+/* claims */
+.claim{position:relative;display:inline-block;text-align:left;cursor:var(--pencur);border-bottom:2px dotted var(--ink);padding:1px 30px 3px 0;margin:4px 18px 8px 0;font-weight:600;line-height:1.3;transition:color .2s}
+.claim:hover{color:var(--pen)}.claim:focus-visible{outline:2px solid var(--pen);outline-offset:4px}
+.claim::after{content:"?";position:absolute;right:2px;top:50%;translate:0 -50%;width:19px;height:19px;border-radius:50%;border:1.5px solid currentColor;font:700 11px/16px "JetBrains Mono",monospace;text-align:center;transition:opacity .2s}
+.claim .tk{position:absolute;right:-4px;top:50%;translate:0 -62%;width:28px;height:28px;overflow:visible}
+.claim .ul{position:absolute;left:-2px;bottom:-8px;height:10px;width:calc(100% - 22px);overflow:visible}.claim .ul .draw{stroke-width:3.5}
+.claim.ok{border-bottom-color:transparent}.claim.ok::after{opacity:0}
+.claim.ok .draw{animation:draw .45s cubic-bezier(.5,0,.2,1) forwards}.claim.ok .tk .draw{animation-delay:.3s}
+.claim.word{margin-bottom:30px}.claim.word .tk{display:none}.claim.word .mw{position:absolute;right:-8px;bottom:-26px;font-size:23px;opacity:0;rotate:-4deg;transition:opacity .4s .4s;white-space:nowrap}.claim.word.ok .mw{opacity:1}
+/* marquee */
+.mq{background:var(--ink);color:var(--paper);overflow:hidden;white-space:nowrap;padding:.12em 0;transition:background .5s,color .5s}.mq div{display:inline-block;animation:mq 22s linear infinite;font-size:clamp(34px,6vw,92px)}.mq i{font-style:normal;color:var(--pen);padding:0 .3em}@keyframes mq{to{transform:translateX(-50%)}}
+/* sections */
+section{padding:clamp(40px,7vw,104px) var(--m) 0}
+.sec{display:flex;justify-content:space-between;align-items:baseline;gap:6px;flex-wrap:wrap;border-bottom:1px solid var(--rule);padding-bottom:12px}
+.row{display:grid;grid-template-columns:70px minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:center;border-bottom:1px solid var(--rule);padding:clamp(16px,2.4vw,30px) 0;position:relative}
+.row .nm{font-size:clamp(52px,9vw,150px);transition:transform .4s cubic-bezier(.2,.9,.2,1),color .3s;transform-origin:left}
+.row:hover .nm{transform:skewX(-8deg) translateX(14px);color:var(--pen)}
+.row p{margin:0 0 8px;color:var(--mute);max-width:44ch}
+.years{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;padding-top:26px}.years b{display:block;font-size:clamp(44px,6.2vw,108px)}.years b.now{color:var(--pen)}.years span{color:var(--mute)}
+.yn{font-size:clamp(22px,2.3vw,32px);margin-top:20px;display:inline-block;rotate:-1.5deg}
+/* receipt */
+.rc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,400px);gap:clamp(24px,6vw,100px);align-items:start;padding-top:30px}
+.rc h2{margin:0 0 16px;font-size:clamp(54px,9vw,150px)}.rc p{max-width:40ch;font-size:clamp(18px,1.6vw,22px);margin:0 0 22px}
+.btn{display:inline-block;background:var(--pen);color:#111;padding:16px 24px;font-weight:600;transition:transform .2s,box-shadow .2s;box-shadow:6px 6px 0 var(--ink)}.btn:hover{transform:translate(-2px,-2px);box-shadow:9px 9px 0 var(--ink)}
+.printer{position:relative;padding:0 22px}.slot{height:26px;border-radius:13px;background:#111;box-shadow:inset 0 -8px 0 #2b2b2b,0 10px 24px rgba(0,0,0,.25);position:relative;z-index:2;border:1px solid var(--soft)}
+.paper{position:relative;margin:-13px 16px 0;background:#FFFEF8;color:#111;font:500 13.5px/1.8 "JetBrains Mono",monospace;padding:32px 20px 36px;rotate:-1.1deg;transform-origin:top;box-shadow:0 22px 40px rgba(0,0,0,.22);
+ -webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/14px 100%;mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/14px 100%}
+.paper .c{text-align:center}.paper hr{border:0;border-top:1.5px dashed #111;margin:9px 0}
+.paper .ln{display:flex;justify-content:space-between;gap:10px;overflow:hidden;animation:feed .5s steps(5) both}@keyframes feed{from{max-height:0;opacity:0}to{max-height:3em;opacity:1}}
+.paper .ln b{color:#C4260E;white-space:nowrap}.paper .ln.w b{color:#111}
+.paper .end{display:none}.paper.done .end{display:block;overflow:hidden;animation:feedend .8s steps(8) both}@keyframes feedend{from{max-height:0;opacity:0}to{max-height:150px;opacity:1}}
+.bar{height:44px;margin:12px auto 6px;width:78%;background:repeating-linear-gradient(90deg,#111 0 2px,#0000 2px 5px,#111 5px 6px,#0000 6px 10px,#111 10px 14px,#0000 14px 16px)}
+/* cta */
+.cta{padding-bottom:clamp(40px,7vw,100px)}.cta h2{margin:26px 0 0;font-size:clamp(54px,10.6vw,184px)}
+.cta .r{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;margin-top:22px}
+.round{width:clamp(130px,15vw,200px);aspect-ratio:1;border-radius:50%;background:var(--ink);color:var(--paper);display:grid;place-items:center;text-align:center;font-weight:600;transition:background .3s,color .3s}.round:hover{background:var(--pen);color:#111}
+footer{background:var(--ink);color:var(--paper);padding:clamp(30px,5vw,70px) var(--m);transition:background .5s,color .5s}footer .big{font-size:clamp(60px,13vw,220px)}footer div{display:flex;gap:26px;flex-wrap:wrap;margin-top:22px}footer a:hover{color:var(--pen)}
+/* scan line + slip */
+.scan{position:fixed;left:0;right:0;top:50%;height:3px;background:var(--pen);box-shadow:0 0 22px 4px var(--pen);z-index:35;opacity:0;pointer-events:none;transition:opacity .3s}
+.scan.on{opacity:1}.scan span{position:absolute;right:var(--m);top:-30px;background:var(--pen);color:#111;padding:4px 10px}
+.slip{position:absolute;z-index:50;width:330px;background:#FFFEF8;color:#111;font:500 12.5px/1.65 "JetBrains Mono",monospace;padding:18px 18px 26px;box-shadow:0 26px 50px rgba(0,0,0,.3);rotate:-1.4deg;transform-origin:top left;opacity:0;translate:0 -14px;pointer-events:none;transition:opacity .25s,translate .35s cubic-bezier(.2,.9,.2,1);
+ -webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/14px 100%;mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/14px 100%}
+.slip.on{opacity:1;translate:0 0;pointer-events:auto}
+.pf h4{margin:0 0 6px;font:800 26px/1 "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:0}.pf ul{margin:8px 0;padding:0;list-style:none}.pf li{padding-left:16px;position:relative;margin-bottom:6px}.pf li::before{content:"›";position:absolute;left:0;color:#C4260E;font-weight:700}
+.pf .wh{color:#5b5a55;word-break:break-word}.pf .stamp{display:inline-block;border:2px solid #C4260E;color:#C4260E;padding:2px 8px;rotate:-3deg;margin-top:6px;font-weight:700}.slip .x{position:absolute;right:8px;top:6px;font-size:18px;padding:6px}
+.pf small{display:block;margin-top:10px;color:#77756e;text-transform:none;letter-spacing:0}
+.js .rv{opacity:0;translate:0 40px;transition:opacity .8s,translate .8s cubic-bezier(.2,.8,.2,1)}.js .rv.in{opacity:1;translate:0 0}
+@media (max-width:800px){.rows-keep{display:block}header nav a:not(.count),.count span,.go .lg{display:none}header>a,.go{white-space:nowrap}header{gap:8px}header nav{gap:8px}.under{grid-template-columns:1fr}.badge{top:auto;bottom:calc(100% - 56vw - 190px);display:none}
+ .row{grid-template-columns:1fr;gap:6px}.row .n{display:none}.years{grid-template-columns:1fr 1fr}.rc{grid-template-columns:1fr}.printer{max-width:400px}
+ .slip{position:fixed;left:10px!important;right:10px;top:auto!important;bottom:10px;width:auto;rotate:0deg;translate:0 30px}.claim{margin-right:10px}}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-delay:0s!important;transition:none!important}.js .rv{opacity:1;translate:0 0}.mq div,.badge svg.r,.dot{animation:none!important}}
+
+/* real site additions */
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;z-index:99;background:var(--ink);color:var(--paper);padding:8px 12px}
+.cl{display:inline-block;vertical-align:top;max-width:100%}
+.proof{display:block;max-width:380px;margin:2px 0 18px;background:#FFFEF8;color:#111;font:500 12.5px/1.65 "JetBrains Mono",ui-monospace,monospace;padding:14px 16px;border:1px solid rgba(17,17,17,.25);text-align:left}
+.js .proof{display:none}
+.pf .who{color:#77756e;text-transform:uppercase;letter-spacing:.1em}
+.pf a{text-decoration:underline;text-underline-offset:3px;color:#111}.pf a:hover{color:#C4260E}
+.pf .lk{display:block;margin-top:8px}
+.p2 .claim{font-size:clamp(19px,2vw,28px)}
+.p2 p{margin:0;font-size:clamp(19px,2vw,28px);line-height:1.3;font-weight:500}
+.try{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(20px,5vw,90px);align-items:end;padding-top:26px}
+.try h2{margin:0;font-size:clamp(44px,7vw,116px)}.try p{margin:0 0 20px;font-size:clamp(18px,1.6vw,22px);max-width:40ch}
+.me{display:flex;gap:18px;align-items:center}.me img{width:92px;height:92px;border-radius:50%;object-fit:cover;border:2px solid var(--ink);flex:none}
+.me p{max-width:38ch;margin:0;font-size:clamp(18px,1.6vw,22px)}
+.paper .asof{color:#77756e;font-size:11.5px;line-height:1.5;margin-top:8px}
+footer .mono a{text-decoration:underline;text-underline-offset:4px}
+@media (max-width:800px){.try{grid-template-columns:1fr}.years{grid-template-columns:1fr 1fr 1fr}.me{align-items:flex-start}.proof{max-width:none}}
+@media (max-width:420px){.years{grid-template-columns:1fr 1fr}}
+
+.acts{display:flex;gap:22px;align-items:center;flex-wrap:wrap;margin-top:26px}
+.mail{border-bottom:1px solid currentColor;padding-bottom:2px}
+.mail:hover{color:var(--pen)}
+.of{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.of>div{display:flex;flex-direction:column;gap:14px;padding:clamp(22px,3vw,40px) clamp(16px,2.4vw,34px) clamp(22px,3vw,40px) 0;border-bottom:1px solid var(--rule)}
+.of>div+div{border-left:1px solid var(--rule);padding-left:clamp(16px,2.4vw,34px)}
+.of .k{color:var(--pen)}
+.of h3{margin:0;font-size:clamp(19px,1.7vw,25px);line-height:1.25;font-weight:600;flex:1}
+.of .pr{font-size:clamp(42px,4.8vw,78px);line-height:.95;margin:0;display:block}
+.of .pr small{display:block;font-size:.3em;letter-spacing:.02em;margin-top:8px}
+.how{list-style:none;margin:22px 0 0;padding:0;display:flex;gap:10px 28px;flex-wrap:wrap}
+.alt{margin:26px 0 0}
+.alt a{border-bottom:1px solid currentColor}
+.open i{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--pen);margin-right:10px}
+@media (max-width:800px){.of{grid-template-columns:1fr}.of>div+div{border-left:0;padding-left:0}}
+
+.hist{list-style:none;margin:0;padding:0}
+.hist li{display:grid;grid-template-columns:minmax(150px,240px) minmax(0,1fr) minmax(0,1fr);gap:4px 20px;align-items:baseline;padding:15px 0;border-bottom:1px solid var(--rule)}
+.hist b{font-size:clamp(18px,1.6vw,23px);font-weight:600}
+.hist .d,.hist .w{color:var(--mute)}
+.edu{display:grid;grid-template-columns:1fr 1fr;gap:22px clamp(20px,5vw,90px);padding-top:28px}
+.edu .k{color:var(--pen)}
+.edu p{margin:8px 0 0;font-size:clamp(17px,1.5vw,21px);line-height:1.5}
+.of h3 b{font-weight:700}
+.ch{list-style:none;margin:30px 0 0;padding:0;border-top:1px solid var(--rule)}
+.ch a{display:grid;grid-template-columns:minmax(110px,200px) minmax(0,1fr) auto;gap:14px;align-items:baseline;padding:18px 0;border-bottom:1px solid var(--rule);transition:color .2s,padding .2s}
+.ch a:hover{color:var(--pen);padding-left:10px}
+.ch b{font-size:clamp(19px,2.2vw,32px);font-weight:600;overflow-wrap:anywhere}
+.ch .l{color:var(--mute)}
+header nav a.ct{background:var(--pen);color:#111;padding:8px 14px}
+header nav a.ct:hover{color:#111;background:var(--ink);color:var(--paper)}
+.dock{display:none}
+@media (max-width:800px){.hist li{grid-template-columns:1fr}.edu{grid-template-columns:1fr}.ch a{grid-template-columns:minmax(0,1fr) auto}.ch .l{grid-column:1/-1}
+.dock{display:grid;grid-template-columns:1.4fr 1fr 1fr;position:fixed;left:0;right:0;bottom:0;z-index:45;background:var(--ink);color:var(--paper)}.dock a{padding:15px 6px;text-align:center}.dock a:first-child{background:var(--pen);color:#111;font-weight:700}footer{padding-bottom:86px}.slip{bottom:58px}}
+
+.cs-hero{padding:clamp(26px,5vw,64px) var(--m) 0}
+.cs-hero h1{font-size:clamp(46px,9.2vw,150px);margin:clamp(14px,2.4vw,30px) 0 0;max-width:19ch}
+.cs-hero h1 em{font-style:normal;color:var(--pen)}
+.cs-top{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(20px,5vw,90px);border-top:1px solid var(--rule);margin-top:clamp(20px,3vw,44px);padding:22px 0 0}
+.cs-top .lede{margin:0;font-size:clamp(19px,2vw,28px);line-height:1.3;font-weight:500}
+.cs-btns{display:flex;gap:22px;align-items:center;flex-wrap:wrap;margin-top:26px}
+.cs-btns .lk{border-bottom:1px solid currentColor;font-weight:600}
+.facts{margin:0;display:grid;grid-template-columns:auto 1fr;gap:9px 18px;align-content:start}
+.facts dt{color:var(--mute);padding-top:3px}.facts dd{margin:0;font-weight:500}
+.prose p{max-width:60ch;font-size:clamp(18px,1.6vw,23px);line-height:1.5;margin:26px 0 0}
+.prose p.lead{font-size:clamp(24px,3vw,44px);line-height:1.15;font-weight:600;max-width:24ch}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,5vw,90px)}
+.two>*{min-width:0}.fix{max-width:100%}
+.mrq{display:none;margin:clamp(24px,4vw,40px) 0 0;padding:18px 18px 16px;border:1px solid var(--rule);box-shadow:6px 6px 0 var(--ink)}.mrq b{display:block;font-size:20px;line-height:1.2;margin:10px 0 8px}.mrq p{margin:0 0 10px;font-size:15px;line-height:1.45;color:var(--mute)}.mrq p.q{color:var(--ink);font-size:16px}.mrq .mono{font-size:11px;color:var(--mute)}
+@media (max-width:800px){.mrq{display:block}.shot picture{display:none}.shot{margin-top:14px!important}}
+.fixnote{margin:16px 0 0;font-size:15px;line-height:1.5;color:var(--mute);max-width:40ch}
+.job{margin-top:clamp(18px,2.4vw,30px);font-size:15.5px;color:var(--mute)}.job a{border-bottom:1.5px solid var(--pen);color:var(--ink)}
+@media (max-width:800px){.fix{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12.5px;padding:16px}}
+.loop{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin-top:0}
+.loop>div{padding:clamp(18px,2.4vw,32px) clamp(12px,1.6vw,22px) clamp(18px,2.4vw,32px) 0;border-bottom:1px solid var(--rule);display:flex;flex-direction:column;gap:10px}
+.loop>div+div{border-left:1px solid var(--rule);padding-left:clamp(12px,1.6vw,22px)}
+.loop .n{font-size:clamp(46px,5vw,84px);color:var(--pen)}
+.loop h3{margin:0;font-size:clamp(20px,1.8vw,27px);font-weight:600}
+.loop p{margin:0;font-size:16px;line-height:1.45;flex:1}
+.tag{display:inline-block;padding:4px 8px;border:1px solid var(--rule);align-self:flex-start}
+
+.tags{display:flex;gap:8px;flex-wrap:wrap}
+.tag.c{background:var(--ink);color:var(--paper)}.tag.h{background:var(--pen);color:#111;border-color:var(--pen)}
+.key{display:flex;gap:10px 18px;flex-wrap:wrap;align-items:center;margin-top:18px;color:var(--mute)}
+.tl{list-style:none;margin:0;padding:0}
+.tl li{display:grid;grid-template-columns:minmax(110px,190px) minmax(0,1fr);gap:6px 20px;padding:17px 0;border-bottom:1px solid var(--rule);align-items:baseline}
+.tl .t{color:var(--mute)}.tl b{font-weight:600;font-size:clamp(18px,1.6vw,23px);display:block}
+.tl span.x{display:block;color:var(--mute);margin-top:4px;max-width:58ch}
+.shot{margin:0}.shot img{display:block;width:100%;height:auto;border:1px solid var(--rule);box-shadow:8px 8px 0 var(--ink);background:#fff}
+.shot figcaption{margin-top:16px;color:var(--mute)}
+.shot figcaption a,.pl{border-bottom:1px solid currentColor}
+.fix{margin:0;background:#111;color:#F3F0E8;padding:20px 22px;font:500 13.5px/1.7 "JetBrains Mono",ui-monospace,monospace;overflow-x:auto;box-shadow:8px 8px 0 var(--pen)}
+html[data-night] .fix{background:#050814;border:1px solid var(--soft)}
+.fix i{font-style:normal;color:#8d8a80}
+.rules{display:grid;grid-template-columns:1fr 1fr}
+.rules>div{padding:clamp(20px,2.6vw,36px) clamp(16px,2.4vw,34px) clamp(20px,2.6vw,36px) 0;border-bottom:1px solid var(--rule);display:flex;flex-direction:column;gap:10px}
+.rules>div:nth-child(even){border-left:1px solid var(--rule);padding-left:clamp(16px,2.4vw,34px)}
+.rules h3{margin:0;font-size:clamp(21px,2vw,30px);line-height:1.2;font-weight:600}
+.rules p{margin:0;max-width:46ch;flex:1}
+.rules .pl{align-self:flex-start;margin-top:6px}
+.nums{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+.nums>div{padding:clamp(18px,2.4vw,32px) 12px clamp(18px,2.4vw,32px) 0;border-bottom:1px solid var(--rule)}
+.nums>div+div{border-left:1px solid var(--rule);padding-left:clamp(12px,1.8vw,26px)}
+.nums .v{font-size:clamp(44px,5.6vw,96px);display:block}
+.nums .k{display:block;margin-top:10px;color:var(--mute)}
+.lim{list-style:none;margin:0;padding:0}
+.lim li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;padding:17px 0;border-bottom:1px solid var(--rule);font-size:clamp(17px,1.5vw,21px);line-height:1.45}
+.lim li::before{content:"✕";color:var(--pen);font-weight:700}
+.lim li span{max-width:66ch}
+.vid{position:relative;display:block}
+.vid img{display:block;width:100%;height:auto;border:1px solid var(--rule);box-shadow:8px 8px 0 var(--ink)}
+.vid .pb{position:absolute;left:18px;bottom:18px;background:var(--pen);color:#111;padding:12px 16px;transition:transform .2s}
+.vid:hover .pb{transform:translate(-2px,-2px)}
+.arch{background:#0b0f1a;border:1px solid var(--rule);overflow-x:auto}.arch img{display:block;width:100%;min-width:900px;height:auto}
+.srcs{display:flex;gap:10px 26px;flex-wrap:wrap;margin-top:22px}
+.next{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center;margin-top:34px}
+.draft{background:var(--pen);color:#111;padding:7px 10px}
+@media (max-width:800px){.cs-top,.two,.rules{grid-template-columns:1fr}
+ .loop{grid-template-columns:1fr}.loop>div+div{border-left:0;padding-left:0}.loop>div{padding-right:0}
+ .rules>div:nth-child(even){border-left:0;padding-left:0}.rules>div{padding-right:0}
+ .nums{grid-template-columns:1fr 1fr}.nums>div:nth-child(odd){border-left:0;padding-left:0}.nums>div:last-child{grid-column:1/-1}
+ .tl li{grid-template-columns:1fr}.cs-nav a.hm{display:none}}
+header .brand{display:inline-flex;align-items:center;gap:11px}header .brand .mk{flex:none;display:block}@media (max-width:520px){header .brand.solo .nm{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}</style>
+</head>
+<body>
+
+<a class="skip" href="#problem">Skip to the story</a>
+<header>
+  <a class="mono brand" href="/"><svg class="mk" viewBox="8 8 52 48" width="26" height="24" aria-hidden="true"><path d="M16 12v36h12" fill="none" stroke="currentColor" stroke-width="8"/><path d="M35.5 34.5L43 43.5L52.5 12.5" fill="none" stroke="var(--pen)" stroke-width="8" stroke-miterlimit="8"/></svg>Loordhu Jeyakumar</a>
+  <nav class="mono cs-nav"><a class="hm" href="/#work">All work</a><a class="hm" href="/services/">Services</a><a class="ct" href="/#hire">Contact</a>
+    
+    <button class="night" id="night" type="button" aria-label="Day or night">☾</button></nav>
+</header>
+
+<main id="top">
+<div class="cs-hero">
+  <div class="lab mono"><span class="dot"></span><a href="/#work">Work</a> / Noxkeep · October 2026</div>
+  <h1 class="big">The night watch for apps whose builders <em>moved on.</em></h1>
+  <div class="cs-top">
+    <div>
+      <p class="lede">Every night Noxkeep tests its own app the way a stranger would. When something is open that should be locked, an AI drafts the fix, a person approves it, and only a passing re-test turns the check green.</p>
+      <div class="cs-btns"><a class="btn" href="https://youtu.be/Q2Y4dZPhcr8" rel="noopener">Watch the 3-minute demo ↗</a><a class="lk" href="https://gitlab.com/gitlab-ai-hackathon/transcend-october-2026/43462035/showcase" rel="noopener">Read the code ↗</a></div>
+    </div>
+    <dl class="facts">
+      <dt class="mono">My part</dt><dd>Design, decisions and code, written with AI coding assistants. 301 of the 303 commits on the public main branch carry my name. One of those is the AI's fix of 26 October, folded into one commit when I merged it. The other two are the platform's first commit and an earlier fix by the AI flow, on 23 October.</dd>
+      <dt class="mono">When</dt><dd>18 to 27 October 2026, ten days</dd>
+      <dt class="mono">Built for</dt><dd>GitLab's hackathon "Life After Code"</dd>
+      <dt class="mono">Built with</dt><dd>Python · GitLab CI · GitLab Duo flows · Google Cloud Run · Supabase (Postgres) · TypeScript for the demo app</dd>
+      <dt class="mono">Licence</dt><dd>MIT, public code</dd>
+    </dl>
+  </div>
+</div>
+
+<section id="problem">
+  <div class="sec mono"><h2 style="all:unset">(01) The problem</h2><span>Who looks after it now?</span></div>
+  <div class="prose">
+    <p class="lead">Some software keeps running long after the people who built it have left.</p>
+    <p>An app an agency handed over. A shop's app made in a weekend. A service a team left behind. Nobody tests whether a stranger can read the customer table, or whether last night's backup can really be restored.</p>
+    <p>The owner finds out from a customer, or from the news.</p>
+  </div>
+</section>
+
+<section id="how">
+  <div class="sec mono"><h2 style="all:unset">(02) What it does every night</h2><span>Five steps, three kinds of worker</span></div>
+  <div class="loop">
+    <div><span class="big n">1</span><h3>Drill</h3><p>It attacks its own app. Can a stranger read the data? Does the backup restore? Could a bad package reach the secrets?</p><span class="mono tag c">Code</span></div>
+    <div><span class="big n">2</span><h3>Decide</h3><p>When the stranger drill starts failing, an AI reads the evidence and picks one answer: fix now, hand to a person, or wait.</p><span class="mono tag">AI</span></div>
+    <div><span class="big n">3</span><h3>Fix</h3><p>The AI writes the fix as a draft. It cannot switch the fix on. A person reads it and approves it.</p><span class="tags"><span class="mono tag">AI</span><span class="mono tag h">Person</span></span></div>
+    <div><span class="big n">4</span><h3>Prove</h3><p>The same drill runs again. Only a pass turns the check green. Nothing the AI says can.</p><span class="mono tag c">Code</span></div>
+    <div><span class="big n">5</span><h3>Certify</h3><p>One plain page shows every check: green, red, amber or grey. If the drills stop, green turns grey by itself.</p><span class="mono tag c">Code</span></div>
+  </div>
+  <div class="key mono"><span class="tag c">Code</span> measures and decides the colour <span class="tag">AI</span> explains and drafts <span class="tag h">Person</span> approves</div>
+</section>
+
+<section id="one-night">
+  <div class="sec mono"><h2 style="all:unset">(03) One real night</h2><span>26 October 2026 · times in UTC</span></div>
+  <ol class="tl">
+    <li><span class="mono t">Before</span><div><b>I left a door open on purpose.</b><span class="x">A table of supplier terms, added by hand the way a hurried developer would, readable by anyone with the app's public key. Four made-up rows.</span></div></li>
+    <li><span class="mono t">Next</span><div><b>The drill found it.</b><span class="x">It counted the rows a stranger could read, without reading them, and wrote a signed note on the app's record.</span></div></li>
+    <li><span class="mono t">18:24</span><div><b>The AI chose "fix now" and opened a draft fix.</b><span class="x">A small database change that locks the table. GitLab records the request as opened by "Noxkeep care flow" on my behalf. The AI is not shown which table the drill found, so its request calls the fix "a best guess from the repository". That repository held the script I planted the fault with, and the script names the table.</span></div></li>
+    <li><span class="mono t">Then</span><div><b>The guard blocked it until I approved that exact version.</b><span class="x">Database changes count as risky, so the fix stayed red until a person signed off on it.</span></div></li>
+    <li><span class="mono t">19:06</span><div><b>I merged it, then released it.</b><span class="x">The merge came 42 minutes after the AI opened the request.</span></div></li>
+    <li><span class="mono t">After release</span><div><b>The drill ran again: 0 findings.</b><span class="x">A stranger could now read one table only, the public menu.</span></div></li>
+    <li><span class="mono t">19:32</span><div><b>The scheduled night run passed every drill.</b><span class="x">The certificate showed green.</span></div></li>
+  </ol>
+  <blockquote class="mrq" cite="https://gitlab.com/gitlab-ai-hackathon/transcend-october-2026/43462035/showcase/-/merge_requests/88"><span class="mono">On the request's page on GitLab</span><b>AI-assisted fix for anonymous-access drill</b><p>Noxkeep care flow on behalf of @loordhujeyakumar requested to merge into main</p><p class="q">"That these two tables are the ones the drill still found readable. The result is restricted, so this is a best guess from the repository."</p><span class="mono">from its list: what a human must check</span></blockquote>
+  <figure class="shot" style="margin-top:clamp(28px,4vw,56px);max-width:940px"><picture><source media="(max-width:800px)" srcset="img/mr88-phone.png" width="860" height="125"><img src="img/mr88.png" width="1508" height="790" loading="lazy" alt="The fix request on GitLab, titled AI-assisted fix for anonymous-access drill. It says: Noxkeep care flow on behalf of loordhujeyakumar requested to merge. The text lists what changed, why, and what a human must check."></picture><figcaption class="mono">The AI's own request, as it stands on GitLab today. <a href="https://gitlab.com/gitlab-ai-hackathon/transcend-october-2026/43462035/showcase/-/merge_requests/88" rel="noopener">Open it ↗</a></figcaption></figure>
+  <div class="two" style="margin-top:clamp(28px,4vw,56px);align-items:center">
+      <pre class="fix"><i>-- 0005_enable_rls_extra_tables.sql</i>
+ALTER TABLE IF EXISTS public.supplier_terms
+  ENABLE ROW LEVEL SECURITY;
+ALTER TABLE IF EXISTS public.staff_notes
+  ENABLE ROW LEVEL SECURITY;</pre>
+    <div>
+      <p class="hand" style="font-size:clamp(26px,3vw,44px);line-height:1.05;margin:0;rotate:-1.5deg;transform-origin:left">the whole fix: drafted by the AI, merged by me</p>
+      <p class="fixnote">The first statement is the real change. The second table had been locked three days earlier, so that line only repeats it.</p>
+      <p style="margin:22px 0 0"><a class="mono pl" href="https://gitlab.com/gitlab-ai-hackathon/transcend-october-2026/43462035/showcase/-/blob/af530506672232710644e49687e1de23616f51eb/demo-app/supabase/migrations/0005_enable_rls_extra_tables.sql" rel="noopener">Read the file ↗</a></p>
+    </div>
+  </div>
+</section>
+
+<section id="rule">
+  <div class="sec mono"><h2 style="all:unset">(04) The rule I built it around</h2><span>Code measures · the AI drafts · a person approves</span></div>
+  <div class="prose"><p class="lead">An AI that can repair things can also break things. So here the AI is never the one in charge.</p></div>
+  <div class="rules" style="margin-top:clamp(22px,3vw,40px);border-top:1px solid var(--rule)">
+    <div><h3>Code decides when the AI is called.</h3><p>Only when the stranger drill moves into fail, or fails in a new way. At most 3 times a day, and once a day for each drill.</p><a class="mono pl" href="https://gitlab.com/gitlab-ai-hackathon/transcend-october-2026/43462035/showcase/-/blob/af530506672232710644e49687e1de23616f51eb/noxkeep/detector.py#L13-23" rel="noopener">See it in the code ↗</a></div>
+    <div><h3>The AI has no merge button.</h3><p>Its list of tools has no merge, no approve and no way to start another AI. It can write notes and a draft fix. Switching the fix on is a person's job.</p><a class="mono pl" href="https://gitlab.com/gitlab-ai-hackathon/transcend-october-2026/43462035/showcase/-/blob/af530506672232710644e49687e1de23616f51eb/flows/care.yml#L27-29" rel="noopener">See it in the code ↗</a></div>
+    <div><h3>Every AI fix passes a guard.</h3><p>A database fix may only add or restrict access, and an AI branch may touch only the paths its drill allows. Risky paths need a maintainer to approve the exact version.</p><a class="mono pl" href="https://gitlab.com/gitlab-ai-hackathon/transcend-october-2026/43462035/showcase/-/blob/af530506672232710644e49687e1de23616f51eb/noxkeep/fix_scope.py#L1-11" rel="noopener">See it in the code ↗</a></div>
+    <div><h3>Silence is never a pass.</h3><p>A nightly pass is good for 36 hours. With no new result after that, it turns grey by itself.</p><a class="mono pl" href="https://gitlab.com/gitlab-ai-hackathon/transcend-october-2026/43462035/showcase/-/blob/af530506672232710644e49687e1de23616f51eb/noxkeep/certificate.py#L4-30" rel="noopener">See it in the code ↗</a></div>
+  </div>
+</section>
+
+<section id="numbers">
+  <div class="sec mono"><h2 style="all:unset">(05) In numbers</h2><span>Counted in the code on 22 Dec 2026</span></div>
+  <div class="nums">
+    <div><span class="big v">9</span><span class="mono k">drills, 8 nightly and 1 weekly</span></div>
+    <div><span class="big v">1,653</span><span class="mono k">test functions in 53 files</span></div>
+    <div><span class="big v">18,282</span><span class="mono k">lines of product code</span></div>
+    <div><span class="big v">25</span><span class="mono k">dated public incident records it reads</span></div>
+    <div><span class="big v">10</span><span class="mono k">days from first commit to last</span></div>
+  </div>
+  <p class="mono" style="color:var(--mute);margin:16px 0 0">Counted in the code on 22 December 2026. I did not run the tests again for this page.</p>
+</section>
+
+<section id="see">
+  <div class="sec mono"><h2 style="all:unset">(06) See it run</h2><span>2 min 57 s</span></div>
+  <div class="two" style="margin-top:clamp(22px,3vw,40px);align-items:center">
+    <a class="vid" href="https://youtu.be/Q2Y4dZPhcr8" rel="noopener"><img src="img/video-thumb.jpg" width="1280" height="720" loading="lazy" alt="Noxkeep: drills your app every night. Only a passing drill turns it green. Beside it, the health certificate of the demo app showing 9 of 9 drills green."><span class="pb mono">▶ Play on YouTube</span></a>
+    <div class="prose"><p style="margin-top:0">The video follows one night: the drill fails, the AI opens the fix, a person merges it, and the drill passes again.</p><p>The app being watched is a small bakery ordering page I made for this, with weaknesses planted on purpose. The drills only ever touch that app.</p></div>
+  </div>
+</section>
+
+<section id="limits">
+  <div class="sec mono"><h2 style="all:unset">(07) Where it ends</h2><span>What it does not do yet</span></div>
+  <ul class="lim">
+    <li><span>It watches one demo app, with faults I planted myself. The part that sets it up on another project is written but has never been run.</span></li>
+    <li><span>The AI step is connected to one drill of the nine, the stranger drill. The other eight measure and report.</span></li>
+    <li><span>The guard is a job in the project's own pipeline. A change that deleted that job would stop it, so pipeline changes need a person's review.</span></li>
+    <li><span>One AI feature, matching past public incidents to this app, did not beat a simple rule: 7 right of 25, against 8 of 25. I kept the scoring as it was.</span></li>
+    <li><span>The live certificate page ran during the event. It is not running today, 22 December 2026.</span></li>
+    <li><span>The project's own README marks every part I have not seen run live as "unverified".</span></li>
+  </ul>
+  <div class="prose"><p><b>How it was built.</b> With AI coding assistants. Their setup files are in the repository for anyone to read.</p></div>
+</section>
+
+<section id="deeper">
+  <div class="sec mono"><h2 style="all:unset">(08) For engineers</h2><span>The whole system on one sheet</span></div>
+  <div class="arch" style="margin-top:clamp(22px,3vw,40px)"><img src="img/architecture.svg" width="1600" height="900" loading="lazy" alt="Noxkeep architecture. In GitLab: a pipeline schedule runs the drills, results go to a care-record issue, a failed access drill starts the Duo care flow, which drafts a merge request; a maintainer approves the exact commit, release gates run, and a re-drill follows. In Google Cloud: keyless login, Secret Manager and the certificate on Cloud Run. The app being kept: a bakery demo on Supabase."></div>
+  <div class="srcs mono"><a class="pl" href="https://gitlab.com/gitlab-ai-hackathon/transcend-october-2026/43462035/showcase/-/blob/af530506672232710644e49687e1de23616f51eb/README.md" rel="noopener">README ↗</a><a class="pl" href="https://gitlab.com/gitlab-ai-hackathon/transcend-october-2026/43462035/showcase/-/blob/af530506672232710644e49687e1de23616f51eb/flows/care.yml" rel="noopener">The AI flow ↗</a><a class="pl" href="https://gitlab.com/gitlab-ai-hackathon/transcend-october-2026/43462035/showcase/-/blob/af530506672232710644e49687e1de23616f51eb/noxkeep/detector.py" rel="noopener">The change detector ↗</a><a class="pl" href="https://gitlab.com/gitlab-ai-hackathon/transcend-october-2026/43462035/showcase/-/blob/af530506672232710644e49687e1de23616f51eb/noxkeep/fix_scope.py" rel="noopener">The guard ↗</a><a class="pl" href="https://gitlab.com/gitlab-ai-hackathon/transcend-october-2026/43462035/showcase/-/blob/af530506672232710644e49687e1de23616f51eb/noxkeep/access_drill.py" rel="noopener">The stranger drill ↗</a><a class="pl" href="https://devpost.com/software/noxkeep" rel="noopener">Hackathon page ↗</a></div>
+</section>
+
+<section class="cta" id="hire">
+  <div class="sec mono"><h2 style="all:unset">(09) Work with me</h2><span>Fixed quote before I start</span></div>
+  <div class="big" style="font-size:clamp(46px,9.5vw,150px);margin-top:clamp(18px,3vw,40px)">Want AI on your work, with you keeping the last word?</div>
+  <div class="prose"><p>This is how I build: the AI does the slow work, code checks it, and you keep the last word. Tell me the problem in your own words.</p></div>
+  <div class="cs-btns"><a class="btn" href="https://contra.com/loordhu_jeyakumar" rel="noopener">Start a project →</a><a class="lk" href="mailto:loordhujeyakumar@gmail.com?subject=Project%20enquiry">or email me</a></div>
+  <p class="job">Hiring instead? Open to remote product engineer roles. <a href="mailto:loordhujeyakumar@gmail.com?subject=Role">Email me</a>.</p>
+  <div class="next mono"><a class="pl" href="/#work">← All work</a><a class="pl" href="/services/">What I can do for you →</a></div>
+</section>
+</main>
+<footer><div class="big" style="display:block;margin:0">Let's talk.</div><div class="mono"><a href="mailto:loordhujeyakumar@gmail.com">Email</a><a href="https://www.linkedin.com/in/loordhujeyakumar/" rel="noopener">LinkedIn</a><a href="https://github.com/LoordhuJeyakumar" rel="noopener">GitHub</a><a href="https://contra.com/loordhu_jeyakumar" rel="noopener">Contra</a><span>India · works remote</span></div></footer>
+<div class="dock mono"><a href="https://contra.com/loordhu_jeyakumar" rel="noopener">Start a project</a><a href="mailto:loordhujeyakumar@gmail.com?subject=Project%20enquiry">Email</a><a href="https://www.linkedin.com/in/loordhujeyakumar/" rel="noopener">LinkedIn</a></div>
+<script>document.getElementById('night').onclick=function(){var h=document.documentElement;h.toggleAttribute('data-night');this.textContent=h.hasAttribute('data-night')?'☀':'☾'};</script>
+
+</body>
+</html>
