@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"ProfilePage","dateModified":"2026-12-22","mainEntity":{"@type":"Person","name":"Loordhu Jeyakumar","jobTitle":"Product engineer, full-stack and AI","description":"I build software and AI tools that check their own work, so you can trust what they tell you.","url":"https://loordhujeyakumar.netlify.app/","image":"https://loordhujeyakumar.netlify.app/loordhu-jeyakumar.jpg","address":{"@type":"PostalAddress","addressCountry":"IN"},"sameAs":["https://github.com/LoordhuJeyakumar","https://www.linkedin.com/in/loordhujeyakumar/","https://contra.com/loordhu_jeyakumar"]}}
+{"@context":"https://schema.org","@type":"ProfilePage","dateModified":"2026-12-23","mainEntity":{"@type":"Person","name":"Loordhu Jeyakumar","jobTitle":"Product engineer, full-stack and AI","description":"I build software and AI tools that check their own work, so you can trust what they tell you.","url":"https://loordhujeyakumar.netlify.app/","image":"https://loordhujeyakumar.netlify.app/loordhu-jeyakumar.jpg","address":{"@type":"PostalAddress","addressCountry":"IN"},"knowsAbout":["Python","TypeScript","JavaScript","React","Node.js","Express","MongoDB","n8n","GitLab CI","Grafana"],"sameAs":["https://github.com/LoordhuJeyakumar","https://www.linkedin.com/in/loordhujeyakumar/","https://contra.com/loordhu_jeyakumar"]}}
 </script>
 <style>
 :root{--paper:#F3F0E8;--ink:#111111;--pen:#FF3B1F;--mute:#5b5a55;--rule:rgba(17,17,17,.9);--soft:rgba(17,17,17,.14);--m:clamp(18px,3.9vw,56px);
@@ -135,14 +135,32 @@ footer .mono a{text-decoration:underline;text-underline-offset:4px}
 .how{list-style:none;margin:22px 0 0;padding:0;display:flex;gap:10px 28px;flex-wrap:wrap}
 .alt{margin:26px 0 0}
 .alt a{border-bottom:1px solid currentColor}
+.open i{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--pen);margin-right:10px}
 @media (max-width:800px){.of{grid-template-columns:1fr}.of>div+div{border-left:0;padding-left:0}}
-header .brand{display:inline-flex;align-items:center;gap:11px}header .brand .mk{flex:none;display:block}@media (max-width:520px){header .brand.solo .nm{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}.row .more{display:inline-block;margin-top:14px;font-size:12px;border-bottom:1.5px solid var(--pen);padding-bottom:2px}.row .more:hover{color:var(--pen)}:root{--pent:#C4260E}html[data-night]{--pent:#5CF2B0}.k,.of .k,.count b{color:var(--pent)}.claim:hover,.mail:hover,header nav a:hover,.row .more:hover{color:var(--pent)}html[data-night] .mq i{color:#0B8A5C}.dock{display:none}@media (max-width:800px){html{scroll-padding-top:34px}.mail,.row .more,footer a,.me a{position:relative}.mail::after,.row .more::after,footer a::after,.me a::after{content:'';position:absolute;left:0;right:0;top:-4px;bottom:-4px}.dock{display:grid;grid-template-columns:1.4fr 1fr 1fr;position:fixed;left:0;right:0;bottom:0;z-index:45;background:var(--ink);color:var(--paper)}.dock a{padding:15px 6px;text-align:center}.dock a:first-child{background:var(--pen);color:#111;font-weight:700}footer{padding-bottom:86px}.slip{bottom:58px}}</style>
+.hist{list-style:none;margin:0;padding:0}
+.hist li{display:grid;grid-template-columns:minmax(150px,240px) minmax(0,1fr) minmax(0,1fr);gap:4px 20px;align-items:baseline;padding:15px 0;border-bottom:1px solid var(--rule)}
+.hist b{font-size:clamp(18px,1.6vw,23px);font-weight:600}
+.hist .d,.hist .w{color:var(--mute)}
+.edu{display:grid;grid-template-columns:1fr 1fr;gap:22px clamp(20px,5vw,90px);padding-top:28px}
+.edu .k{color:var(--pent)}
+.edu p{margin:8px 0 0;font-size:clamp(17px,1.5vw,21px);line-height:1.5}
+.of h3 b{font-weight:700}
+.ch{list-style:none;margin:30px 0 0;padding:0;border-top:1px solid var(--rule)}
+.ch a{display:grid;grid-template-columns:minmax(110px,200px) minmax(0,1fr) auto;gap:14px;align-items:baseline;padding:18px 0;border-bottom:1px solid var(--rule);transition:color .2s,padding .2s}
+.ch a:hover{color:var(--pent);padding-left:10px}
+.ch b{font-size:clamp(19px,2.2vw,32px);font-weight:600;overflow-wrap:anywhere}
+.ch .l{color:var(--mute)}
+header nav a.ct{background:var(--pen);color:#111;padding:8px 14px}
+header nav a.ct:hover{color:#111;background:var(--ink);color:var(--paper)}
+@media (max-width:800px){.hist li{grid-template-columns:1fr}.edu{grid-template-columns:1fr}.ch a{grid-template-columns:minmax(0,1fr) auto}.ch .l{grid-column:1/-1}}
+header .brand{display:inline-flex;align-items:center;gap:11px}header .brand .mk{flex:none;display:block}@media (max-width:520px){header .brand.solo .nm{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}.row .more{display:inline-block;margin-top:14px;font-size:12px;border-bottom:1.5px solid var(--pen);padding-bottom:2px}.row .more:hover{color:var(--pen)}:root{--pent:#C4260E}html[data-night]{--pent:#5CF2B0}.k,.of .k,.count b{color:var(--pent)}.claim:hover,.mail:hover,header nav a:hover,.row .more:hover{color:var(--pent)}html[data-night] .mq i{color:#0B8A5C}.dock{display:none}@media (max-width:800px){html{scroll-padding-top:34px}.mail,.row .more,footer a,.me a{position:relative}.mail::after,.row .more::after,footer a::after,.me a::after{content:'';position:absolute;left:0;right:0;top:-4px;bottom:-4px}.dock{display:grid;grid-template-columns:1.4fr 1fr 1fr;position:fixed;left:0;right:0;bottom:0;z-index:45;background:var(--ink);color:var(--paper)}.dock a{padding:15px 6px;text-align:center}.dock a:first-child{background:var(--pen);color:#111;font-weight:700}footer{padding-bottom:86px}.slip{bottom:58px}}@media (min-width:801px) and (max-width:1099px){header>a,header nav a,.go{white-space:nowrap}.count span,.go .lg{display:none}}@media (min-width:801px) and (max-width:959px){html{scroll-padding-top:20px}header .brand.solo .nm{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
+</style>
 </head>
 <body>
 <a class="skip" href="#work">Skip to the work</a>
 <header>
   <a class="mono brand solo" href="#top"><svg class="mk" viewBox="8 8 52 48" width="26" height="24" aria-hidden="true"><path d="M16 12v36h12" fill="none" stroke="currentColor" stroke-width="8"/><path d="M35.5 34.5L43 43.5L52.5 12.5" fill="none" stroke="var(--pen)" stroke-width="8" stroke-miterlimit="8"/></svg><span class="nm">Loordhu Jeyakumar</span></a>
-  <nav class="mono"><a href="#work">Work</a><a href="#story">Story</a><a href="#offers">Services</a><a href="#hire">Work with me</a>
+  <nav class="mono"><a href="#work">Work</a><a href="#story">Story</a><a href="#history">History</a><a href="#offers">Services</a><a class="ct" href="#hire">Contact</a>
     <a class="count" href="#receipt" aria-label="Claims checked"><b id="n">6</b>/<i id="t" style="font-style:normal">6</i><span>checked</span></a>
     <button class="go mono" id="go" type="button">Check<span class="lg"> this page</span> ✓</button>
     <button class="night" id="night" type="button" aria-label="Day or night">☾</button></nav>
@@ -184,8 +202,23 @@ header .brand{display:inline-flex;align-items:center;gap:11px}header .brand .mk{
   <span class="hand yn">no code can prove this part. It is my word. Ask me about it.</span>
 </section>
 
+<section id="history">
+  <div class="sec mono"><h2 style="all:unset">(04) Work history</h2><span>As on my LinkedIn profile</span></div>
+  <ol class="hist"><li><span class="mono d">Jun 2025 to now</span><b>Software Engineer</b><span class="w">Full-time, on site</span></li><li><span class="mono d">Jan 2025 to May 2025</span><b>Software Engineer Lead</b><span class="w">Aazad Academy</span></li><li><span class="mono d">Nov 2024 to Jan 2025</span><b>Full Stack Engineer</b><span class="w">Aazad Academy</span></li><li><span class="mono d">Sep 2024 to Nov 2024</span><b>Web Development Intern</b><span class="w">MEDNOVA Diagnostics Inc., remote</span></li><li><span class="mono d">Sep 2021 to Jan 2025</span><b>Technical support</b><span class="w">SATHYA Technosoft (I) Pvt Ltd</span></li><li><span class="mono d">May 2018 to Apr 2021</span><b>System Administrator</b><span class="w">Space Textiles</span></li><li><span class="mono d">Feb 2014 to Apr 2018</span><b>Hardware Networking Specialist</b><span class="w">Space Textiles</span></li><li><span class="mono d">May 2012 to Dec 2013</span><b>System Administrator</b><span class="w">Sree Kannan Departmental Store Pvt Ltd</span></li></ol>
+  <div class="edu">
+    <div><span class="mono k">Education</span><p>BCA, Manipal University Jaipur<br>MERN full-stack programme, GUVI, 2023</p></div>
+    <div><span class="mono k">I work with</span><p>Python · TypeScript · JavaScript · React · Node.js · Express · MongoDB · n8n · GitLab CI · Grafana</p></div>
+  </div>
+  <span class="hand yn">this part is my record, not code. <a href="https://www.linkedin.com/in/loordhujeyakumar/" rel="noopener" style="border-bottom:1px solid currentColor">It matches my LinkedIn ↗</a></span>
+</section>
+
+<section id="earlier">
+  <div class="sec mono"><h2 style="all:unset">(05) Earlier work</h2><span>2023 to 2024 · built while learning</span></div>
+  <div class="of"><div><span class="mono k">React · Node.js · MongoDB</span><h3><b>DemocracyHub.</b> Information on representatives, elections and civic participation, in one place.</h3><div class="acts" style="margin-top:0"><a class="mail mono" href="https://democracyhub.netlify.app/" rel="noopener">Open it ↗</a><a class="mail mono" href="https://github.com/LoordhuJeyakumar/democracyhub-fe" rel="noopener">Read the code ↗</a></div></div><div><span class="mono k">React · Node.js · MongoDB</span><h3><b>InteLearn.</b> A learning platform where teachers create courses and students enrol and follow their progress.</h3><div class="acts" style="margin-top:0"><a class="mail mono" href="https://intelearn.netlify.app/" rel="noopener">Open it ↗</a><a class="mail mono" href="https://github.com/LoordhuJeyakumar/InteLearn-LMS-frontend" rel="noopener">Read the code ↗</a></div></div><div><span class="mono k">React · Node.js · MongoDB</span><h3><b>PettyCash Manager.</b> Tracks the petty cash income and expenses of a small business.</h3><div class="acts" style="margin-top:0"><a class="mail mono" href="https://imprest-ive-pettycash-manager.netlify.app/" rel="noopener">Open it ↗</a><a class="mail mono" href="https://github.com/LoordhuJeyakumar/pettycash-manager-fe" rel="noopener">Read the code ↗</a></div></div></div>
+</section>
+
 <section id="receipt">
-  <div class="sec mono"><span>(04) Receipt of proof</span><span>I started on a shop floor</span></div>
+  <div class="sec mono"><span>(06) Receipt of proof</span><span>I started on a shop floor</span></div>
   <div class="rc">
     <div class="rv"><h2 class="big">Your receipt.</h2><p>Everything this page claims, and how it was checked. It prints as you press. Nothing is on it that I cannot show you.</p><button class="btn" id="go2" type="button">Check everything now ✓</button></div>
     <div class="printer rv"><div class="slot"></div>
@@ -203,7 +236,7 @@ header .brand{display:inline-flex;align-items:center;gap:11px}header .brand .mk{
 </section>
 
 <section id="offers">
-  <div class="sec mono"><h2 style="all:unset">(05) What I can do for you</h2><span>Fixed quote before I start</span></div>
+  <div class="sec mono"><h2 style="all:unset">(07) What I can do for you</h2><span>Fixed quote before I start</span></div>
   <div class="of">
     <div><span class="mono k">Fix</span><h3>Your n8n workflows fixed and hardened, with failure alerts.</h3><div class="big pr">$99</div></div>
     <div><span class="mono k">Build</span><h3>An AI chatbot trained on your documents, for your website and WhatsApp.</h3><div class="big pr">$349</div></div>
@@ -214,10 +247,16 @@ header .brand{display:inline-flex;align-items:center;gap:11px}header .brand .mk{
 </section>
 
 <section class="cta" id="hire">
-  <div class="sec mono"><span>(06) Work with me</span><span>n8n fixes $99 · AI chatbots $349 · $25 to $50 an hour</span></div>
+  <div class="sec mono"><span>(08) Contact</span><span>n8n fixes $99 · AI chatbots $349 · $25 to $50 an hour</span></div>
   <h2 class="big">Need something<br>built or fixed?</h2>
   <div class="r"><div class="me"><img src="/loordhu-jeyakumar.jpg" width="92" height="92" alt="Loordhu Jeyakumar" loading="lazy"><p>I build AI applications and fix n8n and API workflows. Tell me the problem in your own words. You get a plan, a price, and proof when it is done.</p></div><a class="round" href="https://contra.com/loordhu_jeyakumar" id="round" rel="noopener">Start a<br>project →</a></div>
-  <p class="alt mono">Prefer email? <a href="mailto:loordhujeyakumar@gmail.com">loordhujeyakumar@gmail.com</a></p>
+  <p class="alt mono open"><i></i>Open to remote product engineer roles.</p>
+  <ul class="ch">
+    <li><a href="mailto:loordhujeyakumar@gmail.com?subject=Project%20enquiry"><span class="mono l">Email</span><b>loordhujeyakumar@gmail.com</b><span>→</span></a></li>
+    <li><a href="https://contra.com/loordhu_jeyakumar" rel="noopener"><span class="mono l">Hire me</span><b>Contra</b><span>→</span></a></li>
+    <li><a href="https://www.linkedin.com/in/loordhujeyakumar/" rel="noopener"><span class="mono l">Message me</span><b>LinkedIn</b><span>→</span></a></li>
+    <li><a href="https://github.com/LoordhuJeyakumar" rel="noopener"><span class="mono l">See my code</span><b>GitHub</b><span>→</span></a></li>
+  </ul>
 </section>
 </main>
 <footer><div class="big" style="display:block;margin:0">Let's talk.</div><div class="mono"><a href="mailto:loordhujeyakumar@gmail.com">Email</a><a href="https://www.linkedin.com/in/loordhujeyakumar/" rel="noopener">LinkedIn</a><a href="https://github.com/LoordhuJeyakumar" rel="noopener">GitHub</a><a href="https://contra.com/loordhu_jeyakumar" rel="noopener">Contra</a><span>India · works remote</span></div></footer>
