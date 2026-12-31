@@ -159,6 +159,7 @@ header .brand{display:inline-flex;align-items:center;gap:11px}header .brand .mk{
 </style>
 <link rel="stylesheet" href="/site.css">
 <script src="/site.js" defer></script>
+<script src="/catch.js" onerror="document.getElementById('cat').className='cat'" defer></script>
 </head>
 <body>
 <a class="skip" href="#work">Skip to the work</a>
@@ -173,7 +174,21 @@ header .brand{display:inline-flex;align-items:center;gap:11px}header .brand .mk{
 <main id="top">
 <div class="hero">
   <div class="lab mono"><span class="dot"></span>Product engineer · full-stack and AI</div>
+  <div class="hl">
   <h1 class="big"><span class="l"><span>I build software</span></span> <span class="l"><span>and AI tools that</span></span> <span class="l"><span><span class="ck">check<svg viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path class="draw" pathLength="1" d="M8 22 C4 8, 30 2, 55 3 C82 4, 99 12, 95 23 C91 36, 60 39, 38 37 C16 35, 3 30, 10 17"/></svg></span> their</span></span> <span class="l"><span>own work.</span></span></h1>
+  <div class="cat" id="cat">
+    <div class="cat-c">
+      <div class="cat-h mono"><span>AI answer · example</span></div>
+      <p class="sr">An example. Question: what does an n8n fix cost? The AI answers $79. Tick checks my price list, crosses it out and writes the right price: $99.</p>
+      <div aria-hidden="true"><p class="cat-q">What does an n8n fix cost?</p>
+      <p class="cat-a"><span class="ty">One workflow, fixed:</span></p>
+      <div class="cat-n big"><span class="wr"><span class="ty">$79</span><svg viewBox="0 0 100 40" preserveAspectRatio="none"><path d="M3 27C22 18 40 24 58 15S84 13 97 8"/></svg><svg viewBox="0 0 100 40" preserveAspectRatio="none"><path d="M5 14C30 20 62 22 95 29"/></svg></span><span class="rt hand">$99</span><span class="cst mono">Checked</span></div></div>
+      <div class="cat-f mono"><a href="/services/">My price list →</a><button type="button" id="again">↻ Again</button></div>
+    </div>
+    <svg class="cast tick runner" width="120" height="130" viewBox="0 0 120 130" aria-hidden="true" focusable="false"><g class="bod"><g class="legs"><path class="ln" d="M46 90L43 114h-8"/><path class="ln" d="M60 90L64 114h8"/></g><path class="b0" d="M30 58L52 80L92 24"/><path class="b1" d="M30 58L52 80L92 24"/><g class="open"><g class="eye "><circle cx="52" cy="60" r="8.5" class="w o" stroke-width="3"/><circle class="pu" cx="52" cy="60" r="4.1"/></g><g class="eye "><circle cx="69" cy="52" r="8.5" class="w o" stroke-width="3"/><circle class="pu" cx="69" cy="52" r="4.1"/></g></g><path class="ln3" d="M56 77q7 3 11-4"/><path class="ln ar" d="M72 66Q90 70 94 84"/><g class="pencil"><path class="ln al" d="M34 70Q20 70 12 60"/><path d="M20 46L-4 84l-6 12 11-8L26 50z" fill="#FFC83D" stroke="var(--ink)" stroke-width="3" stroke-linejoin="round"/><path d="M-4 84l-6 12 11-8z" fill="var(--ink)"/></g></g></svg>
+  </div>
+  <script>if(!matchMedia('(prefers-reduced-motion:reduce)').matches&&document.body.animate)document.getElementById('cat').className='cat play pre'</script>
+  </div>
   <button class="badge" id="badge" type="button" aria-label="Check this page">
     <svg class="r" viewBox="0 0 200 200" aria-hidden="true"><defs><path id="circ" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"/></defs><text><textPath href="#circ">PRESS TO CHECK THIS PAGE · PRESS TO CHECK THIS PAGE · </textPath></text></svg>
     <svg class="cast tick big-t" width="120" height="130" viewBox="0 0 120 130" aria-hidden="true" focusable="false"><g class="bod"><g class="legs"><path class="ln" d="M46 90L43 114h-8"/><path class="ln" d="M60 90L64 114h8"/></g><path class="ln al" d="M34 70Q18 76 16 90"/><path class="b0" d="M30 58L52 80L92 24"/><path class="b1" d="M30 58L52 80L92 24"/><g class="open"><g class="eye "><circle cx="52" cy="60" r="8.5" class="w o" stroke-width="3"/><circle class="pu" cx="52" cy="60" r="4.1"/></g><g class="eye "><circle cx="69" cy="52" r="8.5" class="w o" stroke-width="3"/><circle class="pu" cx="69" cy="52" r="4.1"/></g></g><g class="shut"><path class="ln3" d="M45 61q7 6 14 0M62 53q7 6 14 0"/></g><path class="ln3" d="M56 77q7 3 11-4"/><path class="ln ar" d="M72 66Q90 70 94 84"/><g class="cap"><path class="w o" stroke-width="3" d="M62 30Q72 8 104 6Q112 20 102 34Q84 26 68 40Z"/><circle class="w o" stroke-width="3" cx="60" cy="42" r="0"/></g><g class="zz"><path d="M98 52h8l-8 9h8"/><path d="M111 38h6l-6 7h6"/></g></g></svg>

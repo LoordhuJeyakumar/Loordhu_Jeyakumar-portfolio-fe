@@ -1,6 +1,6 @@
 // Drawings (.cast) and the phone menu. A drawing plays while its .on class is set.
 (function(){
-var still=matchMedia('(prefers-reduced-motion:reduce)').matches,casts=[].slice.call(document.querySelectorAll('.cast')),timers=new Map(),seen=new Set();
+var still=matchMedia('(prefers-reduced-motion:reduce)').matches,casts=[].slice.call(document.querySelectorAll('.cast:not(.runner)')),timers=new Map(),seen=new Set();
 function on(c){clearTimeout(timers.get(c));if(c.classList.contains('on'))return;if(c.classList.contains('clap'))c.classList.toggle('no',c.dataset.next==='no'),c.dataset.next=c.dataset.next==='no'?'ok':'no';c.classList.add('on')}
 function off(c){if(!still)c.classList.remove('on')}
 function once(c,ms){on(c);timers.set(c,setTimeout(function(){off(c)},ms||2800))}
