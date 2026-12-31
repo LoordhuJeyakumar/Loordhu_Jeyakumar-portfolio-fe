@@ -29,6 +29,11 @@ else{
 var tc=document.querySelector('meta[name=theme-color]'),root=document.documentElement;
 function bar(){tc.content=getComputedStyle(root).getPropertyValue('--paper').trim()}
 if(tc){bar();new MutationObserver(bar).observe(root,{attributes:true,attributeFilter:['data-night']})}
+// a project with no page of its own: a click on its row opens its proof
+[].forEach.call(document.querySelectorAll('#work .row'),function(r){
+ var c=r.querySelector('.claim');if(!c||r.querySelector('a.main'))return;r.classList.add('opens');
+ r.addEventListener('click',function(e){if(!e.target.closest(matchMedia('(hover:none)').matches?'a,button,.cast':'a,button'))c.dispatchEvent(new MouseEvent('click',{bubbles:true,detail:1}))});
+});
 var m=document.querySelector('.mn');
 if(m){
  m.addEventListener('click',function(e){if(e.target.closest('a'))m.open=false});

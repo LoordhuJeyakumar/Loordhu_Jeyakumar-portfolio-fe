@@ -79,6 +79,17 @@ html[data-night] .big-t:not(.on) .open{opacity:0}html[data-night] .big-t:not(.on
 .hero-cast{width:clamp(150px,17vw,240px);height:auto;margin-top:clamp(26px,3vw,44px)}
 .sv .cast{width:clamp(110px,11vw,156px);height:auto;margin-top:20px}
 .more-f{display:flex;gap:12px 26px;flex-wrap:wrap}main .more-f{margin-top:34px;color:var(--mute)}.more-f a{text-decoration:underline;text-underline-offset:4px}main .more-f a:hover{color:var(--pent)}
+/* the whole project row is the link; proofs, other links and (on touch) the drawing stay on top of it */
+.row a.more.main{position:static;display:inline-block;margin-top:14px;font-size:13.5px;font-weight:700;border-bottom:2px solid var(--pen);padding:5px 8px 4px 0;transition:background .2s,padding .2s,color .2s}
+.row a.more.main::after{content:"";position:absolute;left:0;right:0;top:0;bottom:0;z-index:1}
+.row .cl,.row a.more:not(.main){position:relative;z-index:2}.row:has(a.main),.row.opens{cursor:pointer}
+@media (hover:hover){.row:hover a.more.main{background:var(--pen);color:#111;padding-left:8px}}@media (hover:none){.row>.cast{position:relative;z-index:2}}
+.row:has(a.main:focus-visible){outline:2px solid var(--pen);outline-offset:4px}.row a.main:focus-visible{outline:0}
+header nav a[aria-current]{color:var(--pent);text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}
+@media (min-width:801px) and (max-width:1339px){.count span,.go .lg{display:none}}
+@media (min-width:801px) and (max-width:1139px){header .brand.solo .nm{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
+@media (min-width:801px) and (max-width:959px){header .brand.solo~nav{gap:10px}header .brand.solo~nav .w{display:none}.cs-nav{gap:14px}}
+.row.note1{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}@media (max-width:800px){.row.note1{grid-template-columns:1fr}}
 /* phone menu */
 .mn{display:none}
 @media (max-width:800px){.row:has(>.cast){grid-template-columns:minmax(0,1fr) 112px}.row>.cast{order:0}.row>h3{order:0}.row>div{order:1;grid-column:1/-1}
