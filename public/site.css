@@ -1,0 +1,83 @@
+/* Tick and friends: drawings, their movement, the phone menu */
+.cast{display:block;overflow:visible;--tb:var(--pen)}
+.cast .o{stroke:var(--ink);stroke-width:4;stroke-linejoin:round;stroke-linecap:round}
+.cast .o[stroke-width="3"]{stroke-width:3}
+.cast .p{fill:var(--paper)}.cast .r{fill:var(--pen)}.cast .k{fill:var(--ink)}.cast .w{fill:#FFFEF8}
+.cast .ln,.cast .ln3,.cast .wire{fill:none;stroke:var(--ink);stroke-width:4.5;stroke-linecap:round;stroke-linejoin:round}
+.cast .ln3{stroke-width:3}.cast .wire{stroke:var(--pen);stroke-width:4}
+.cast .pu{fill:#111;transform:translate(var(--lx,0px),var(--ly,0px));transition:transform .12s}
+.cast .b0,.cast .b1{fill:none;stroke-linecap:round;stroke-linejoin:round}.cast .b0{stroke:var(--ink);stroke-width:31}.cast .b1{stroke:var(--tb);stroke-width:23}
+.cast g,.cast path,.cast circle{transform-box:view-box}
+.cast .zz path{fill:none;stroke:var(--ink);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.cast .shut,.cast .zz,.cast .cap{opacity:0}
+.cast .spark{fill:var(--pen);stroke:var(--ink);stroke-width:3;stroke-linejoin:round;transform-origin:104px 29px}
+.cast .qm path{fill:none;stroke:var(--pen);stroke-width:6;stroke-linecap:round}.cast .rx{fill:none;stroke:#C4260E;stroke-width:3.5;stroke-linecap:round}
+.cast .st{opacity:0}.cast .st rect{fill:#FFFEF8;stroke:#C4260E;stroke-width:4}.cast .st path{fill:none;stroke:#C4260E;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}.cast .s-ok rect,.cast .s-ok path{stroke:#0B7A4F}
+.cast .yes{fill:none;stroke:var(--pen);stroke-width:7;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:44;stroke-dashoffset:44}
+.cast .glow{fill:var(--pen);opacity:0}.cast .hl{fill:none;stroke:var(--pen);stroke-width:6;stroke-linecap:round;opacity:.35}.cast .one1{fill:none;stroke:#111;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.cast .lens{stroke:var(--pen);stroke-width:5;stroke-linecap:round}.cast .look path{fill:none;stroke:var(--pen);stroke-width:3;stroke-linecap:round}.cast .look{opacity:0}
+.cast .sd .pu{transform:translate(2px,0)}
+
+/* resting pose, and the pose when .on is set by site.js */
+.cast .open,.cast .shut,.cast .zz,.cast .cap,.cast .glow,.cast .tag,.cast .pull,.cast .shake,.cast .look,.cast .hl{transition:opacity .2s}
+.cast .na,.cast .nb,.cast .sneak,.cast .lift,.cast .pg,.cast .arm,.cast .bod{transition:transform .45s cubic-bezier(.3,1.4,.5,1)}
+.owl .open{opacity:0}.owl .shut,.owl .zz{opacity:1}
+.owl .lift{transform-origin:106px 88px;transform:rotate(16deg)}
+.owl.on .two{opacity:1}.owl.on .s2,.owl.on .zz{opacity:0}.owl.on .lift{transform:rotate(-12deg)}.owl.on .glow{opacity:.35}
+.notes .na{transform:translateX(-5px)}.notes .nb{transform:translateX(5px)}.notes .shake{opacity:0;transform-origin:61px 78px}
+.notes.on .na,.notes.on .nb{transform:none}.notes.on .shake{opacity:1;animation:shk .3s .25s 5 alternate}
+.notes.on .yes{stroke-dashoffset:0;transition:stroke-dashoffset .4s .5s}.notes.on .sneak{transform:translateX(22px);animation:tip 1.5s .3s both}
+@keyframes shk{from{transform:translateY(-3px)}to{transform:translateY(4px)}}
+@keyframes tip{0%{transform:none}20%{transform:translate(5px,-5px) rotate(3deg)}40%{transform:translate(9px,0)}60%{transform:translate(14px,-5px) rotate(3deg)}80%{transform:translate(18px,0)}100%{transform:translateX(22px)}}
+.clap .arm{transform-origin:24px 50px;transform:rotate(-19deg)}.clap .st{transform-origin:121px 101px;transform:rotate(-9deg)}
+.clap.on .arm{transform:none;animation:snap .5s both}.clap.on .open{animation:blk .7s both}.clap.on .shut{animation:sqz .7s both}
+.clap.on:not(.no) .s-ok,.clap.on.no .s-no{opacity:1;animation:stmp .35s .55s both}
+@keyframes snap{0%{transform:rotate(-19deg)}35%{transform:rotate(-30deg)}65%{transform:none}80%{transform:rotate(-4deg)}100%{transform:none}}
+@keyframes blk{0%,30%{opacity:1}35%,85%{opacity:0}100%{opacity:1}}
+@keyframes sqz{0%,30%{opacity:0}35%,85%{opacity:1}100%{opacity:0}}
+@keyframes stmp{from{opacity:0;transform:rotate(-24deg) scale(2)}to{opacity:1;transform:rotate(-9deg)}}
+.bird .hd{transform-origin:50px 62px}.bird .bad{transition:fill .2s}
+.bird.on .hd{animation:scn 2.4s both}.bird.on .look{opacity:1}.bird.on .look{transform-origin:50px 62px;animation:scn 2.4s both}.bird.on .bad{fill:var(--pen);transition-delay:1.4s}
+@keyframes scn{0%{transform:none}20%,40%{transform:rotate(-13deg)}60%,72%{transform:rotate(22deg)}100%{transform:rotate(9deg)}}
+.bird.on .hd,.bird.on .look{transform:rotate(9deg)}
+.chat .pg{transform:translate(-36px,12px)}.chat .tag,.chat .pull{opacity:0}.chat .tag{transform-origin:138px 56px}
+.chat.on .pg{transform:none}.chat.on .pull,.chat.on .hl{opacity:1}.chat.on .tag{opacity:1;animation:pop .35s .4s both}
+@keyframes pop{from{opacity:0;transform:scale(.2)}to{opacity:1;transform:none}}
+.tick .bod{transform-origin:54px 112px}
+.tick.on .bod{animation:hop .42s 2}@keyframes hop{0%,100%{transform:none}25%{transform:scale(1.06,.92)}60%{transform:translateY(-11px)}}
+.y-shop.on .bod{animation:bow .9s}@keyframes bow{40%,65%{transform:rotate(15deg)}}
+.y-admin.on .bod{animation:nod .35s 3}@keyframes nod{50%{transform:rotate(-5deg)}}
+.y-net.on .bod{animation:zap .09s 8 alternate}@keyframes zap{from{transform:translateX(-2px) rotate(-2deg)}to{transform:translateX(2px) rotate(2deg)}}
+.y-help.on .bod{animation:nod .5s 2}
+.y-code .al,.y-code .ar{transform-origin:54px 74px}.y-code.on .al{animation:typ .14s 9 alternate}.y-code.on .ar{animation:typ .14s 9 alternate-reverse}@keyframes typ{to{transform:translateY(-4px)}}.y-code.on .bod{animation:none}
+.y-now.on .spark{animation:tw .9s}@keyframes tw{50%{transform:rotate(90deg) scale(1.4)}100%{transform:rotate(180deg)}}
+.puller{--d:0}.puller .bod,.puller .ar{transform-origin:54px 4px}.puller.on .bod,.puller.on>.ar{animation:tug .3s 4}@keyframes tug{50%{transform:scaleY(1.07)}}
+.lostt .qm{animation:bob 1.6s infinite alternate}@keyframes bob{to{transform:translateY(-6px)}}
+.lostt .pu{animation:wander 4s infinite}@keyframes wander{0%,20%{transform:translate(-3px,1px)}35%,55%{transform:translate(3px,-1px)}70%,85%{transform:translate(1px,3px)}100%{transform:translate(-3px,1px)}}
+.lookt .mag{transform-origin:86px 80px}.lookt.on .mag{animation:srch 1.4s}@keyframes srch{25%{transform:rotate(-28deg)}65%{transform:rotate(16deg)}}
+.cast .zz{animation:bob 1.6s infinite alternate}
+/* the badge: Tick watches the pointer by day and sleeps at night */
+.badge .cast{width:56%;height:auto;--ink:#111;--tb:#FFFEF8;overflow:visible;margin-top:4%}
+html[data-night] .big-t:not(.on) .open{opacity:0}html[data-night] .big-t:not(.on) .shut,html[data-night] .big-t:not(.on) .zz,html[data-night] .big-t .cap{opacity:1}
+/* the logo opens its eyes */
+.mk .ey{opacity:0;transform-box:fill-box;transform-origin:center;transform:scale(.2);transition:opacity .15s,transform .25s cubic-bezier(.3,1.8,.5,1)}.mk .ey circle{fill:#FFFEF8;stroke:#111;stroke-width:1.8}.mk .ey .p1{fill:#111;stroke:none}
+.brand:hover .ey,.brand:focus-visible .ey{opacity:1;transform:none}.brand .mk{overflow:visible}
+/* where they stand */
+.row:has(>.cast){grid-template-columns:70px minmax(0,1fr) minmax(0,.8fr) clamp(104px,13vw,186px)}.row:has(>.cast) .nm{font-size:clamp(52px,8.2vw,136px)}.row>.cast{width:100%;height:auto}
+.row .mores{display:flex;gap:4px 24px;flex-wrap:wrap}
+.years .cast{width:clamp(78px,8.4vw,124px);height:auto;margin:0 0 14px -6px}
+.printer .puller{width:132px;height:auto;margin:-9px auto 0;position:relative;z-index:1}
+.try .cast{width:clamp(110px,11vw,160px);height:auto;margin-bottom:14px}
+.hero-cast{width:clamp(150px,17vw,240px);height:auto;margin-top:clamp(26px,3vw,44px)}
+.sv .cast{width:clamp(110px,11vw,156px);height:auto;margin-top:20px}
+.more-f{display:flex;gap:12px 26px;flex-wrap:wrap}main .more-f{margin-top:34px;color:var(--mute)}.more-f a{text-decoration:underline;text-underline-offset:4px}main .more-f a:hover{color:var(--pent)}
+/* phone menu */
+.mn{display:none}
+@media (max-width:800px){.row:has(>.cast){grid-template-columns:minmax(0,1fr) 112px}.row>.cast{order:0}.row>h3{order:0}.row>div{order:1;grid-column:1/-1}
+ .mn{display:block}.mn summary{list-style:none;width:38px;height:38px;border:1px solid var(--rule);display:grid;place-items:center;cursor:pointer}.mn summary::-webkit-details-marker{display:none}
+ .mn i,.mn i::before,.mn i::after{display:block;width:16px;height:2px;background:var(--ink);transition:transform .2s;content:""}.mn i{position:relative}.mn i::before,.mn i::after{position:absolute;left:0}.mn i::before{top:-5px}.mn i::after{top:5px}
+ .mn[open] i{background:transparent}.mn[open] i::before{transform:translateY(5px) rotate(45deg)}.mn[open] i::after{transform:translateY(-5px) rotate(-45deg)}
+ .mn div{position:absolute;left:0;right:0;top:100%;background:var(--paper);border-bottom:1px solid var(--rule);border-top:1px solid var(--rule);box-shadow:0 18px 30px rgba(0,0,0,.18);padding:4px var(--m) 14px}
+ header nav .mn div a{display:block;padding:15px 0;font-size:15px;border-bottom:1px solid var(--soft);background:none;color:var(--ink)}header nav .mn div a:last-child{border-bottom:0}}
+@media (max-width:360px){header{gap:6px}header nav{gap:6px}header .go{padding:8px 9px}}
+@media (prefers-reduced-motion:reduce){.cast *,.mk .ey{animation:none!important;transition:none!important}}
