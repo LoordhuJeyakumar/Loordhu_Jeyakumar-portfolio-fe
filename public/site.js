@@ -25,6 +25,10 @@ else{
  var go=document.getElementById('go'),glass=document.querySelector('.lookt');
  if(go&&glass&&!lines)go.addEventListener('click',function(){replay(glass)});
 }
+// the phone browser's own bar takes the page colour, day and night
+var tc=document.querySelector('meta[name=theme-color]'),root=document.documentElement;
+function bar(){tc.content=getComputedStyle(root).getPropertyValue('--paper').trim()}
+if(tc){bar();new MutationObserver(bar).observe(root,{attributes:true,attributeFilter:['data-night']})}
 var m=document.querySelector('.mn');
 if(m){
  m.addEventListener('click',function(e){if(e.target.closest('a'))m.open=false});

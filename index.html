@@ -14,9 +14,11 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#F3F0E8">
 <link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest">
-<script>document.documentElement.classList.add('js');try{if(localStorage.getItem('night')==='1')document.documentElement.setAttribute('data-night','')}catch(e){}</script>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js');(function(n){try{n=localStorage.getItem('night')}catch(e){}if(n==='1'||(n!=='0'&&matchMedia('(prefers-color-scheme:dark)').matches))document.documentElement.setAttribute('data-night','')})();</script>
+<link rel="preload" href="/fonts/barlow-condensed-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin>
+
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"ProfilePage","dateModified":"2026-12-23","mainEntity":{"@type":"Person","name":"Loordhu Jeyakumar","jobTitle":"Product engineer, full-stack and AI","description":"I build software and AI tools that check their own work, so you can trust what they tell you.","url":"https://loordhujeyakumar.netlify.app/","image":"https://loordhujeyakumar.netlify.app/loordhu-jeyakumar.jpg","address":{"@type":"PostalAddress","addressCountry":"IN"},"knowsAbout":["Python","TypeScript","JavaScript","React","Node.js","Express","MongoDB","n8n","GitLab CI","Grafana"],"sameAs":["https://github.com/LoordhuJeyakumar","https://www.linkedin.com/in/loordhujeyakumar/","https://contra.com/loordhu_jeyakumar"]}}
 </script>
@@ -25,11 +27,11 @@
  --pencur:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='30'%3E%3Cpath d='M3 27l3-9L21 3l6 6L12 24z' fill='%23FF3B1F' stroke='%23111' stroke-width='1.6' stroke-linejoin='round'/%3E%3Cpath d='M3 27l3-9 6 6z' fill='%23111'/%3E%3C/svg%3E") 3 27,pointer}
 html[data-night]{--paper:#0B1020;--ink:#EAF0FF;--pen:#5CF2B0;--mute:#93A0C4;--rule:rgba(234,240,255,.85);--soft:rgba(234,240,255,.16)}
 *{box-sizing:border-box}html{overflow-x:clip}
-body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.55 Inter,system-ui,sans-serif;transition:background .5s,color .5s}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.55 Inter,Inter Fallback,system-ui,sans-serif;transition:background .5s,color .5s}
 a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
 .mono{font:500 12px/1.4 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase}
-.big{font-family:"Barlow Condensed",Impact,sans-serif;font-weight:800;text-transform:uppercase;line-height:.86;letter-spacing:-.01em}
-.hand{font-family:Caveat,cursive;font-weight:700;color:var(--pen)}
+.big{font-family:"Barlow Condensed","Barlow Fallback",Impact,sans-serif;font-weight:800;text-transform:uppercase;line-height:.86;letter-spacing:-.01em}
+.hand{font-family:Caveat,Caveat Fallback,cursive;font-weight:700;color:var(--pen)}
 header{position:sticky;top:0;z-index:40;display:flex;justify-content:space-between;align-items:center;gap:14px;padding:12px var(--m);background:var(--paper);border-bottom:1px solid var(--rule);transition:background .5s}
 header nav{display:flex;gap:clamp(12px,2vw,28px);align-items:center}
 header nav a:hover{color:var(--pen)}
@@ -94,7 +96,7 @@ footer{background:var(--ink);color:var(--paper);padding:clamp(30px,5vw,70px) var
 .slip{position:absolute;z-index:50;width:330px;background:#FFFEF8;color:#111;font:500 12.5px/1.65 "JetBrains Mono",monospace;padding:18px 18px 26px;box-shadow:0 26px 50px rgba(0,0,0,.3);rotate:-1.4deg;transform-origin:top left;opacity:0;translate:0 -14px;pointer-events:none;transition:opacity .25s,translate .35s cubic-bezier(.2,.9,.2,1);
  -webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/14px 100%;mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/14px 100%}
 .slip.on{opacity:1;translate:0 0;pointer-events:auto}
-.pf h4{margin:0 0 6px;font:800 26px/1 "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:0}.pf ul{margin:8px 0;padding:0;list-style:none}.pf li{padding-left:16px;position:relative;margin-bottom:6px}.pf li::before{content:"›";position:absolute;left:0;color:#C4260E;font-weight:700}
+.pf h4{margin:0 0 6px;font:800 26px/1 "Barlow Condensed","Barlow Fallback",sans-serif;text-transform:uppercase;letter-spacing:0}.pf ul{margin:8px 0;padding:0;list-style:none}.pf li{padding-left:16px;position:relative;margin-bottom:6px}.pf li::before{content:"›";position:absolute;left:0;color:#C4260E;font-weight:700}
 .pf .wh{color:#5b5a55;word-break:break-word}.pf .stamp{display:inline-block;border:2px solid #C4260E;color:#C4260E;padding:2px 8px;rotate:-3deg;margin-top:6px;font-weight:700}.slip .x{position:absolute;right:8px;top:6px;font-size:18px;padding:6px}
 .pf small{display:block;margin-top:10px;color:#77756e;text-transform:none;letter-spacing:0}
 .js .rv{opacity:0;translate:0 40px;transition:opacity .8s,translate .8s cubic-bezier(.2,.8,.2,1)}.js .rv.in{opacity:1;translate:0 0}
@@ -162,10 +164,10 @@ header .brand{display:inline-flex;align-items:center;gap:11px}header .brand .mk{
 <a class="skip" href="#work">Skip to the work</a>
 <header>
   <a class="mono brand solo" href="#top"><svg class="mk" viewBox="8 8 52 48" width="26" height="24" aria-hidden="true"><path d="M16 12v36h12" fill="none" stroke="currentColor" stroke-width="8"/><path d="M35.5 34.5L43 43.5L52.5 12.5" fill="none" stroke="var(--pen)" stroke-width="8" stroke-miterlimit="8"/><g class="ey"><circle cx="41" cy="33" r="5.5"/><circle class="p1" cx="42" cy="33" r="2.4"/><circle cx="50" cy="26" r="5.5"/><circle class="p1" cx="51" cy="26" r="2.4"/></g></svg><span class="nm">Loordhu Jeyakumar</span></a>
-  <nav class="mono"><a href="#work">Work</a><a href="#story">Story</a><a href="#history">History</a><a href="#offers">Services</a><a class="ct" href="#hire">Contact</a>
+  <nav class="mono"><a href="#work">Work</a><a href="#story">Story</a><a href="#history">History</a><a href="/services/">Services</a><a class="ct" href="#hire">Contact</a>
     <a class="count" href="#receipt" aria-label="Claims checked"><b id="n">6</b>/<i id="t" style="font-style:normal">6</i><span>checked</span></a>
     <button class="go mono" id="go" type="button">Check<span class="lg"> this page</span> ✓</button>
-    <button class="night" id="night" type="button" aria-label="Day or night">☾</button><details class="mn"><summary aria-label="Menu"><i></i></summary><div><a href="#work">Work</a><a href="#story">Story</a><a href="#history">History</a><a href="#offers">Services</a><a href="#hire">Contact</a></div></details></nav>
+    <button class="night" id="night" type="button" aria-label="Day or night">☾</button><details class="mn"><summary aria-label="Menu"><i></i></summary><div><a href="#work">Work</a><a href="#story">Story</a><a href="#history">History</a><a href="/services/">Services</a><a href="#hire">Contact</a></div></details></nav>
 </header>
 
 <main id="top">
